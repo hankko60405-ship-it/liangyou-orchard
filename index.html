@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>良友鮮果農場｜把梨山，帶回家</title>
+  <meta name="description" content="梨山良友鮮果農場，陳宏福自產自銷。水梨、蘋果、甘柿、李子、水蜜桃與高山高麗菜，一顆一顆套袋、熟了才摘，用 LINE 直接向果農訂購。">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<div id="liangyou-orchard" lang="zh-Hant">
+
+  <header class="lyo-head">
+    <a class="lyo-brand" href="#lyo-top">良友鮮果農場</a>
+    <nav aria-label="頁面導覽">
+      <ul class="lyo-nav-list">
+        <li><a href="#lyo-place">梨山</a></li>
+        <li><a href="#lyo-work">果園</a></li>
+        <li><a href="#lyo-grower">果農</a></li>
+        <li><a href="#lyo-season">當季</a></li>
+        <li><a href="#lyo-order">訂購</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1｜首屏：三欄（左：品牌與導覽／中：梨山照片／右：直排標題） -->
+    <section class="lyo-hero" id="lyo-top" aria-labelledby="lyo-hero-title">
+      <div class="lyo-hero-left">
+        <a class="lyo-logo" href="#lyo-top" aria-label="良友鮮果農場">
+          <span class="lyo-logo-zh" aria-hidden="true">良友</span>
+          <span class="lyo-logo-sub" aria-hidden="true">鮮果農場</span>
+          <span class="lyo-logo-en" aria-hidden="true">LIANGYOU ORCHARD</span>
+        </a>
+        <nav aria-label="首屏導覽">
+          <ul class="lyo-hero-nav">
+            <li><a href="#lyo-place">梨山</a></li>
+            <li><a href="#lyo-work">果園的一年</a></li>
+            <li><a href="#lyo-grower">種果的人</a></li>
+            <li><a href="#lyo-season">六種主打</a></li>
+            <li><a href="#lyo-order">訂購</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="lyo-hero-photo">
+        <img class="lyo-hero-img" width="2000" height="1333" src="assets/lishan-panorama.jpg" alt="雲霧下的梨山，山坡上一層層的果園與聚落" fetchpriority="high">
+      </div>
+      <div class="lyo-hero-right">
+        <h1 id="lyo-hero-title">把梨山，<br>帶回家。</h1>
+        <p class="lyo-meta">臺中・和平・梨山　海拔二千公尺</p>
+        <p class="lyo-hero-side">山上的果園，一顆一顆套袋，熟了才摘。不經盤商，由果園直接出貨。</p>
+      </div>
+    </section>
+
+    <!-- 2｜這個地方 -->
+    <section class="lyo-place" id="lyo-place" aria-labelledby="lyo-place-title">
+      <p class="lyo-kicker">01　這個地方</p>
+      <h2 id="lyo-place-title" class="lyo-statement">霧來得早，<br>果子長得慢。</h2>
+      <div class="lyo-place-cols">
+        <p>果園在梨山，海拔約兩千公尺。清晨常起霧，白天有太陽，夜裡很涼。日夜溫差大，果實長得慢，糖分也慢慢存起來。</p>
+        <p>農場主打六樣：初夏的李子、盛夏的水蜜桃，入秋的水梨、蘋果和甘柿，還有夏天的高山高麗菜。每一樣都只在自己的季節出貨，錯過了就要等明年。</p>
+      </div>
+      <dl class="lyo-figures">
+        <div><dt>栽種水蜜桃</dt><dd data-count="20" data-suffix="+ 年">20+ 年</dd></div>
+        <div><dt>有機堆肥</dt><dd data-count="99.9" data-decimals="1" data-suffix="%">99.9%</dd></div>
+        <div><dt>採收前套袋</dt><dd data-count="2" data-suffix=" 次">2 次</dd></div>
+      </dl>
+      <figure class="lyo-calendar" aria-labelledby="lyo-cal-title">
+        <figcaption id="lyo-cal-title">產季　<span>實際採收依當年天氣調整</span></figcaption>
+        <div class="lyo-cal-grid" data-calendar></div>
+      </figure>
+    </section>
+
+    <!-- 3｜果園的一年：錯落排版，不用格子 -->
+    <section class="lyo-work" id="lyo-work" aria-labelledby="lyo-work-title">
+      <p class="lyo-kicker">02　果園的一年</p>
+      <h2 id="lyo-work-title" class="lyo-statement">一顆一顆，<br>套上紙袋。</h2>
+
+      <figure class="lyo-shot lyo-shot-a">
+        <div class="lyo-frame"><img width="1800" height="1013" src="assets/bagging-branch.jpg" alt="枝頭上一個個印著紅字的白色套袋" loading="lazy" decoding="async"></div>
+        <figcaption><b>套袋</b>6 月起，每顆果實都包進特殊紙袋，防止蟲害；採收前會經歷兩次套袋。</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-b">
+        <div class="lyo-ph" data-ph="疏果照片（待提供）"></div>
+        <figcaption><b>疏果</b>5 月結果後開始疏果，一根枝條只留幾顆，養分集中，果粒才長得大。</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-c">
+        <div class="lyo-frame"><img width="1066" height="1600" src="assets/bagged-fruit.jpg" alt="陽光穿過枝葉，照在套著黃色紙袋的果實上" loading="lazy" decoding="async"></div>
+        <figcaption><b>堆肥</b>農業廢棄物經堆肥化後回到果園土壤，用的是 99.9% 有機堆肥。</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-d">
+        <div class="lyo-ph" data-ph="採收照片（待提供）"></div>
+        <figcaption><b>採收</b>7–8 月採收。依國家安全規範用藥，過了藥效安全期才採收，當天挑選、包裝、出貨。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4｜種果的人（內容整理自林山農選的農場介紹） -->
+    <section class="lyo-grower" id="lyo-grower" aria-labelledby="lyo-grower-title">
+      <div class="lyo-ph lyo-grower-photo" data-ph="陳宏福本人照片（待提供）"></div>
+      <div class="lyo-grower-copy">
+        <p class="lyo-kicker">03　種果的人</p>
+        <p class="lyo-grower-line">專精水蜜桃，<br>良心栽種二十年。</p>
+        <h2 id="lyo-grower-title">陳宏福<span>梨山良友鮮果</span></h2>
+        <p class="lyo-grower-note">陳宏福國中畢業後，跟著父母到梨山種植高山水果。二十多年來專研水蜜桃，是梨山有名的「水蜜桃達人」。果園的施肥、用藥與採收時間都嚴格把關，訂購與產季問題可透過 LINE 直接聯繫果農。</p>
+      </div>
+    </section>
+
+    <!-- 5｜當季果物：app.js 依月份決定主角 -->
+    <section class="lyo-season" id="lyo-season" aria-labelledby="lyo-product-name">
+      <div class="lyo-product-visual" data-product-visual></div>
+      <div class="lyo-picker" id="lyo-order">
+        <p class="lyo-kicker">04　六種主打</p>
+        <div class="lyo-tabs" role="group" aria-label="選擇商品" data-tabs></div>
+        <p class="lyo-status" data-product-status></p>
+        <h2 id="lyo-product-name" class="lyo-product-name" data-product-name></h2>
+        <p class="lyo-product-desc" data-product-desc></p>
+
+        <div class="lyo-row">
+          <p class="lyo-row-label" id="lyo-select-label">一盒</p>
+          <div class="lyo-choices" role="group" aria-labelledby="lyo-select-label" data-choices></div>
+        </div>
+        <div class="lyo-row">
+          <p class="lyo-row-label" id="lyo-count-label">盒數</p>
+          <div class="lyo-counter" role="group" aria-labelledby="lyo-count-label">
+            <button class="lyo-count-btn" type="button" data-step="-1" aria-label="減少一盒">−</button>
+            <span class="lyo-box-count" aria-hidden="true">1</span>
+            <button class="lyo-count-btn" type="button" data-step="1" aria-label="增加一盒">+</button>
+          </div>
+        </div>
+        <p class="lyo-total" aria-live="polite" aria-atomic="true"></p>
+
+        <a class="lyo-line-link" data-line href="#" target="_blank" rel="noopener">
+          <span data-line-label>用 LINE 訂購</span><span aria-hidden="true"> →</span>
+        </a>
+        <p class="lyo-line-preview">帶入訊息：<span data-line-message></span></p>
+        <p class="lyo-next">還沒到產季的商品也能先預訂，產季開始時會透過 LINE 通知。</p>
+      </div>
+    </section>
+
+    <!-- 6｜收到時的樣子（保存方式為草稿） -->
+    <section class="lyo-arrive" aria-labelledby="lyo-arrive-title">
+      <div class="lyo-frame lyo-arrive-img"><img width="1450" height="816" src="assets/table-scene.jpg" alt="牛皮紙果盒放上家裡的餐桌" loading="lazy" decoding="async"></div>
+      <div class="lyo-arrive-copy">
+        <p class="lyo-kicker">05　收到時</p>
+        <h2 id="lyo-arrive-title" class="lyo-statement">打開盒子，<br>是山上的味道。</h2>
+        <dl class="lyo-care">
+          <div><dt>水蜜桃・李子</dt><dd>常溫放到微軟、聞得到香氣，吃之前再冰一兩個小時。</dd></div>
+          <div><dt>水梨・蘋果</dt><dd>裝袋冷藏，可以保持脆度比較久。</dd></div>
+          <div><dt>甘柿</dt><dd>收到即可吃，喜歡脆口就早點吃；冷藏可以放久一些。</dd></div>
+          <div><dt>高麗菜</dt><dd>整顆用報紙包好冷藏，要吃時從外葉一片片剝。</dd></div>
+          <div><dt>開箱</dt><dd>果實一顆一顆隔開裝，收到請先打開透氣。</dd></div>
+        </dl>
+        <p class="lyo-note">照片為情境示意，開箱實拍待補</p>
+      </div>
+    </section>
+
+    <!-- 產地字帶（跑馬燈，捲動越快跑越快） -->
+    <div class="lyo-marquee" aria-hidden="true">
+      <div class="lyo-marquee-track" data-marquee>
+        <span>梨山</span><span>晨霧</span><span>套袋</span><span>熟了才摘</span><span>產地直送</span><span>李子</span><span>水蜜桃</span><span>高麗菜</span><span>水梨</span><span>蘋果</span><span>甘柿</span>
+      </div>
+    </div>
+
+    <!-- 7｜LINE -->
+    <section class="lyo-cta" aria-labelledby="lyo-cta-title">
+      <h2 id="lyo-cta-title">想吃，<br>就直接問果農。</h2>
+      <a class="lyo-cta-link" data-line-plain href="#" target="_blank" rel="noopener">加入良友鮮果 LINE<span aria-hidden="true"> →</span></a>
+    </section>
+  </main>
+
+  <!-- 結尾：參考 Shinpaku 的中軸線頁尾 -->
+  <footer class="lyo-end" aria-label="頁尾">
+    <a class="lyo-mark" href="#lyo-top" aria-label="良友鮮果農場，回到頁首">
+      <span class="lyo-mark-zh" aria-hidden="true">良友</span>
+      <span class="lyo-mark-en" aria-hidden="true">( Liangyou )</span>
+    </a>
+
+    <div class="lyo-end-grid">
+      <p class="lyo-end-brand">Liangyou Orchard</p>
+      <ul class="lyo-end-links">
+        <li><a href="#lyo-place">梨山</a></li>
+        <li><a href="#lyo-work">果園的一年</a></li>
+        <li><a href="#lyo-grower">種果的人</a></li>
+        <li><a href="#lyo-season">當季果物</a></li>
+        <li><a href="#lyo-order">訂購</a></li>
+      </ul>
+
+      <ul class="lyo-end-links lyo-end-social">
+        <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span aria-hidden="true"> ↗</span></a></li>
+      </ul>
+
+      <p class="lyo-end-note">部分照片為情境示意</p>
+
+      <!-- 地址為佔位，○ 的部分待農場提供後替換 -->
+      <p class="lyo-end-addr-zh">424 臺中市和平區梨山里○○路○○號</p>
+      <p class="lyo-end-addr-en">No. ○○, ○○ Rd., Lishan Vil., Heping Dist., Taichung City 424, Taiwan</p>
+      <p class="lyo-end-copy">© 良友鮮果農場</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

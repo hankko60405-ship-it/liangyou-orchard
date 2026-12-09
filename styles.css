@@ -1,0 +1,632 @@
+html, body { margin: 0; background: #f2f1ea; }
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 雜誌式版面：滿版照片、大字、細線。全站不用圓角、陰影、卡片和按鈕外框。 */
+#liangyou-orchard {
+  --ink: #1f3329;
+  --muted: #4d5f55;
+  --paper: #f2f1ea;
+  --mist: #dde5dc;
+  --rule: #1f332933;
+  --accent: #a54a24;
+  --fruit: #cf6a2c;
+  --fruit-soft: #efd9c4;
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
+  --edge: clamp(20px, 5vw, 80px);
+  --gap: clamp(96px, 14vw, 200px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.8 "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+#liangyou-orchard *,
+#liangyou-orchard *::before,
+#liangyou-orchard *::after { box-sizing: border-box; border-radius: 0; }
+#liangyou-orchard :is(p, h1, h2, h3, figure, blockquote, dl, dd, ul) { margin: 0; }
+#liangyou-orchard ul { padding: 0; list-style: none; }
+#liangyou-orchard img { display: block; max-width: 100%; height: auto; }
+#liangyou-orchard a { color: inherit; }
+#liangyou-orchard button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#liangyou-orchard button:disabled { cursor: default; opacity: .35; }
+#liangyou-orchard :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* 共用 */
+#liangyou-orchard .lyo-kicker {
+  color: var(--muted);
+  font-size: .8rem;
+  letter-spacing: .24em;
+  font-variant-numeric: tabular-nums;
+}
+#liangyou-orchard .lyo-statement {
+  font: 500 clamp(2.4rem, 6.4vw, 5.6rem)/1.2 var(--serif);
+  letter-spacing: .06em;
+}
+#liangyou-orchard .lyo-ph {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 5;
+  padding: 14px 16px;
+  background: #dfe3da;
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .1em;
+}
+#liangyou-orchard .lyo-ph::after { content: attr(data-ph); }
+
+/* 頁首 */
+#liangyou-orchard .lyo-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 24px;
+  min-height: 56px;
+  padding-inline: var(--edge);
+  background: #f2f1eaf2;
+  border-bottom: 1px solid var(--rule);
+}
+#liangyou-orchard .lyo-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 600 1.02rem/1 var(--serif);
+  letter-spacing: .22em;
+  text-decoration: none;
+}
+#liangyou-orchard .lyo-nav-list { display: flex; gap: 0 clamp(4px, 2vw, 28px); }
+#liangyou-orchard .lyo-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 6px;
+  font-size: .86rem;
+  letter-spacing: .2em;
+  text-decoration: none;
+  text-underline-offset: 8px;
+}
+#liangyou-orchard .lyo-nav-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+/* 1 首屏：三欄 */
+#liangyou-orchard .lyo-hero {
+  display: grid;
+  grid-template-columns: clamp(190px, 16vw, 280px) minmax(0, 1fr) clamp(200px, 19vw, 320px);
+  min-height: 100svh;
+  background: var(--paper);
+}
+#liangyou-orchard .lyo-hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(40px, 6vh, 72px) clamp(20px, 2.6vw, 44px) clamp(36px, 6vh, 64px);
+}
+#liangyou-orchard .lyo-logo { display: grid; justify-items: center; gap: 8px; text-decoration: none; }
+#liangyou-orchard .lyo-logo-zh { font: 600 clamp(2.6rem, 4vw, 3.6rem)/1 var(--serif); letter-spacing: .14em; margin-right: -.14em; }
+#liangyou-orchard .lyo-logo-sub { font: 500 .9rem/1 var(--serif); letter-spacing: .5em; margin-right: -.5em; }
+#liangyou-orchard .lyo-logo-en { font: 400 .68rem/1 Georgia, var(--serif); letter-spacing: .22em; color: var(--muted); }
+#liangyou-orchard .lyo-hero-nav { display: grid; gap: 2px; }
+#liangyou-orchard .lyo-hero-nav a {
+  display: inline-flex; align-items: center; min-height: 36px;
+  font: 400 .95rem/1 var(--serif); letter-spacing: .12em; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.2, .7, .2, 1);
+}
+#liangyou-orchard .lyo-hero-nav a:hover { background-size: 100% 1px; }
+#liangyou-orchard .lyo-hero-photo { position: relative; overflow: hidden; min-height: 100%; }
+#liangyou-orchard .lyo-hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+#liangyou-orchard .lyo-hero-right {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: 1fr auto;
+  justify-content: center;
+  align-items: start;
+  gap: 0 18px;
+  padding: clamp(80px, 14vh, 150px) clamp(20px, 2.6vw, 44px) clamp(36px, 6vh, 64px);
+}
+#liangyou-orchard h1 {
+  grid-column: 2; grid-row: 1;
+  writing-mode: vertical-rl;
+  font: 500 clamp(2.8rem, 4.6vw, 4.6rem)/1.25 var(--serif);
+  letter-spacing: .1em;
+}
+#liangyou-orchard .lyo-hero .lyo-meta {
+  grid-column: 1; grid-row: 1;
+  writing-mode: vertical-rl;
+  padding-top: 3.2em;
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .32em;
+}
+#liangyou-orchard .lyo-hero-side {
+  grid-column: 1 / -1; grid-row: 2;
+  justify-self: stretch;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.9;
+}
+
+/* 桌機：首屏已有品牌與導覽，頁首在捲過首屏後才出現 */
+@media (min-width: 901px) {
+  #liangyou-orchard .lyo-head { position: fixed; inset: 0 0 auto; }
+  #liangyou-orchard .lyo-head[data-over-hero] { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* 2 這個地方 */
+#liangyou-orchard :is(.lyo-place, .lyo-work, .lyo-arrive) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 clamp(12px, 2vw, 28px);
+  padding: var(--gap) var(--edge) 0;
+}
+#liangyou-orchard :is(.lyo-place, .lyo-work) > .lyo-kicker { grid-column: 1 / -1; margin-bottom: 28px; }
+#liangyou-orchard .lyo-place .lyo-statement { grid-column: 1 / 9; }
+#liangyou-orchard .lyo-place-cols {
+  grid-column: 6 / 13;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: clamp(40px, 6vw, 80px);
+  color: var(--muted);
+  font-size: .95rem;
+}
+#liangyou-orchard .lyo-figures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(64px, 9vw, 120px);
+  border-top: 1px solid var(--ink);
+}
+#liangyou-orchard .lyo-figures > div { padding: 16px 16px 0 0; }
+#liangyou-orchard .lyo-figures > div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+#liangyou-orchard .lyo-figures dt { color: var(--muted); font-size: .78rem; letter-spacing: .2em; }
+#liangyou-orchard .lyo-figures dd {
+  font: 400 clamp(2.6rem, 7vw, 6rem)/1.1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+#liangyou-orchard .lyo-calendar { grid-column: 1 / -1; margin-top: clamp(56px, 8vw, 96px); }
+#liangyou-orchard .lyo-calendar figcaption {
+  margin-bottom: 16px;
+  font: 500 1rem/1.4 var(--serif);
+  letter-spacing: .2em;
+}
+#liangyou-orchard .lyo-calendar figcaption span { color: var(--muted); font: .76rem/1 system-ui, sans-serif; letter-spacing: .08em; }
+#liangyou-orchard .lyo-cal-grid {
+  display: grid;
+  grid-template-columns: 5.5em repeat(12, minmax(0, 1fr));
+  align-items: center;
+  row-gap: 14px;
+  font-size: .76rem;
+}
+#liangyou-orchard .lyo-cal-month { color: var(--muted); font-variant-numeric: tabular-nums; }
+#liangyou-orchard .lyo-cal-month[data-now] { color: var(--accent); font-weight: 700; }
+#liangyou-orchard .lyo-cal-name { font: 500 .92rem/1 var(--serif); white-space: nowrap; }
+#liangyou-orchard .lyo-cal-cell { height: 1px; background: var(--rule); }
+#liangyou-orchard .lyo-cal-cell[data-on] { height: 8px; background: var(--cell); }
+#liangyou-orchard .lyo-cal-cell[data-on][data-now] { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* 3 果園的一年：錯落 */
+#liangyou-orchard .lyo-work .lyo-statement { grid-column: 1 / 8; margin-bottom: clamp(48px, 7vw, 96px); }
+#liangyou-orchard .lyo-shot img { width: 100%; object-fit: cover; filter: saturate(.88) contrast(.95); }
+#liangyou-orchard .lyo-shot figcaption {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+#liangyou-orchard .lyo-shot figcaption b { color: var(--ink); font: 500 1rem/1.8 var(--serif); letter-spacing: .2em; }
+#liangyou-orchard .lyo-shot-a { grid-column: 1 / 8; }
+#liangyou-orchard .lyo-shot-a img { aspect-ratio: 4 / 3; }
+#liangyou-orchard .lyo-shot-b { grid-column: 9 / 13; align-self: start; margin-top: clamp(80px, 16vw, 260px); }
+#liangyou-orchard .lyo-shot-c { grid-column: 3 / 7; margin-top: clamp(64px, 8vw, 120px); }
+#liangyou-orchard .lyo-shot-c img { aspect-ratio: 4 / 5; }
+#liangyou-orchard .lyo-shot-d { grid-column: 8 / 12; margin-top: clamp(140px, 18vw, 300px); }
+
+/* 4 種果的人 */
+#liangyou-orchard .lyo-grower {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 clamp(12px, 2vw, 28px);
+  align-items: end;
+  margin-top: var(--gap);
+  padding: clamp(64px, 9vw, 128px) var(--edge);
+  background: var(--mist);
+}
+#liangyou-orchard .lyo-grower-photo { grid-column: 1 / 6; aspect-ratio: 3 / 4; background: #cdd6cb; }
+#liangyou-orchard .lyo-grower-copy { grid-column: 7 / 13; display: grid; gap: 28px; }
+#liangyou-orchard .lyo-grower-line {
+  font: 500 clamp(1.7rem, 3.6vw, 3rem)/1.5 var(--serif);
+  letter-spacing: .04em;
+}
+#liangyou-orchard .lyo-grower h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+  font: 500 1.4rem/1.4 var(--serif);
+  letter-spacing: .3em;
+}
+#liangyou-orchard .lyo-grower h2 span { color: var(--muted); font: .8rem/1 system-ui, sans-serif; letter-spacing: .16em; }
+#liangyou-orchard .lyo-grower-note { max-width: 30em; color: var(--muted); font-size: .95rem; }
+
+/* 5 當季果物 */
+#liangyou-orchard .lyo-season {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  min-height: 100svh;
+}
+#liangyou-orchard .lyo-product-visual { position: relative; min-height: 520px; background: var(--fruit-soft); }
+#liangyou-orchard .lyo-product-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.92) contrast(.95);
+}
+#liangyou-orchard .lyo-product-visual .lyo-ph { position: absolute; inset: 0; aspect-ratio: auto; background: var(--fruit-soft); }
+#liangyou-orchard .lyo-picker {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(48px, 7vw, 112px) var(--edge);
+}
+#liangyou-orchard .lyo-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 18px 0 28px; border-bottom: 1px solid var(--rule); }
+#liangyou-orchard .lyo-tab {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  min-height: 44px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 500 1.02rem/1 var(--serif); letter-spacing: .1em; cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s;
+}
+#liangyou-orchard .lyo-tab small { color: var(--accent); font: 600 .62rem/1 system-ui, sans-serif; letter-spacing: .08em; }
+#liangyou-orchard .lyo-tab:hover { color: var(--ink); }
+#liangyou-orchard .lyo-tab[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+#liangyou-orchard .lyo-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#liangyou-orchard .lyo-status { margin-bottom: 10px; color: var(--accent); font-size: .82rem; letter-spacing: .16em; }
+#liangyou-orchard .lyo-product-name {
+  margin-top: 20px;
+  font: 500 clamp(3rem, 7vw, 6.4rem)/1.08 var(--serif);
+  letter-spacing: .04em;
+}
+#liangyou-orchard .lyo-product-desc { max-width: 24em; margin-top: 20px; color: var(--muted); font-size: .95rem; }
+#liangyou-orchard .lyo-row {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+#liangyou-orchard .lyo-row + .lyo-row { margin-top: 8px; }
+#liangyou-orchard .lyo-row-label { color: var(--muted); font-size: .8rem; letter-spacing: .2em; }
+#liangyou-orchard .lyo-choices { display: flex; flex-wrap: wrap; gap: 0 28px; }
+#liangyou-orchard .lyo-choice {
+  color: var(--muted);
+  font: 500 1.5rem/1 var(--serif);
+  letter-spacing: .06em;
+  text-underline-offset: 10px;
+}
+#liangyou-orchard .lyo-choice:hover { color: var(--ink); }
+#liangyou-orchard .lyo-choice[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+#liangyou-orchard .lyo-counter { display: flex; align-items: center; gap: 8px; }
+#liangyou-orchard .lyo-count-btn { font: 300 1.6rem/1 var(--serif); }
+#liangyou-orchard .lyo-box-count {
+  min-width: 2ch;
+  text-align: center;
+  font: 500 1.5rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+#liangyou-orchard .lyo-total {
+  margin-top: 28px;
+  font: 500 clamp(1.3rem, 2.4vw, 1.8rem)/1.4 var(--serif);
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+}
+#liangyou-orchard .lyo-line-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
+  color: var(--accent);
+  font: 600 1.2rem/1.4 var(--serif);
+  letter-spacing: .12em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+#liangyou-orchard .lyo-line-link:hover { text-decoration-thickness: 2px; }
+#liangyou-orchard .lyo-line-preview { margin-top: 6px; color: var(--muted); font-size: .78rem; }
+#liangyou-orchard .lyo-next { margin-top: 48px; color: var(--muted); font-size: .86rem; letter-spacing: .06em; }
+
+/* 6 收到時 */
+#liangyou-orchard .lyo-arrive-img { grid-column: 1 / 9; grid-row: 1; aspect-ratio: 16 / 10; }
+#liangyou-orchard .lyo-arrive-img img { filter: saturate(.85) contrast(.92); }
+#liangyou-orchard .lyo-arrive-copy {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+  margin-bottom: -48px;
+  padding: clamp(24px, 3vw, 44px);
+  background: var(--paper);
+}
+#liangyou-orchard .lyo-arrive .lyo-statement { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+#liangyou-orchard .lyo-care > div {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  font-size: .92rem;
+}
+#liangyou-orchard .lyo-care dt { font: 500 1rem/1.8 var(--serif); letter-spacing: .14em; }
+#liangyou-orchard .lyo-care dd { color: var(--muted); }
+#liangyou-orchard .lyo-note { color: var(--muted); font-size: .74rem; }
+
+/* 7 LINE */
+#liangyou-orchard .lyo-cta {
+  display: grid;
+  gap: 40px;
+  padding: calc(var(--gap) + 48px) var(--edge) var(--gap);
+}
+#liangyou-orchard .lyo-cta h2 { font: 500 clamp(2.8rem, 8vw, 7.4rem)/1.12 var(--serif); letter-spacing: .04em; }
+#liangyou-orchard .lyo-cta-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font: 600 clamp(1.2rem, 2.4vw, 1.8rem)/1.4 var(--serif);
+  letter-spacing: .12em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 10px;
+}
+#liangyou-orchard .lyo-cta-link:hover { text-decoration-thickness: 2px; }
+
+/* 結尾：Shinpaku 式中軸頁尾 */
+#liangyou-orchard .lyo-end {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(56px, 6vw, 88px) var(--edge) clamp(40px, 5vw, 64px);
+  background: #e4dfd9;
+}
+#liangyou-orchard .lyo-mark {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-left: 2.2em;
+  text-decoration: none;
+}
+#liangyou-orchard .lyo-mark-zh {
+  writing-mode: vertical-rl;
+  font: 600 clamp(2.4rem, 3.6vw, 3rem)/1 var(--serif);
+  letter-spacing: .04em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink);
+}
+#liangyou-orchard .lyo-mark-en {
+  writing-mode: vertical-rl;
+  padding-top: .4em;
+  font-size: .7rem;
+  letter-spacing: .14em;
+}
+#liangyou-orchard .lyo-end-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  width: min(100%, 980px);
+  margin-top: clamp(28px, 3vw, 40px);
+}
+#liangyou-orchard .lyo-end-grid > * { grid-column: 2; }
+#liangyou-orchard .lyo-end-brand { grid-row: 1; }
+#liangyou-orchard .lyo-end-links { grid-row: 2; }
+#liangyou-orchard .lyo-end-social { grid-row: 3; }
+#liangyou-orchard .lyo-end-note { grid-row: 4; }
+#liangyou-orchard .lyo-end-addr-zh { grid-row: 5; }
+#liangyou-orchard .lyo-end-addr-en { grid-row: 6; }
+#liangyou-orchard .lyo-end-copy { grid-row: 7; }
+#liangyou-orchard .lyo-end-brand,
+#liangyou-orchard .lyo-end-addr-zh { grid-column: 1; justify-self: end; padding-right: 2px; }
+#liangyou-orchard .lyo-end-brand {
+  margin-bottom: 2px;
+  font: italic 500 1.15rem/1.3 Georgia, var(--serif);
+  letter-spacing: .02em;
+  margin-right: .4em;
+}
+#liangyou-orchard .lyo-end-links { display: grid; justify-items: start; }
+#liangyou-orchard .lyo-end-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  font: 500 1rem/1.2 var(--serif);
+  letter-spacing: .08em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.2, .7, .2, 1);
+}
+#liangyou-orchard .lyo-end-links a:hover { background-size: 100% 1px; }
+#liangyou-orchard .lyo-end-social { margin-top: 20px; }
+#liangyou-orchard .lyo-end-note { margin-top: 20px; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
+#liangyou-orchard .lyo-end-addr-zh {
+  margin-top: clamp(32px, 4vw, 48px);
+  font: 500 .92rem/1.4 var(--serif);
+  letter-spacing: .08em;
+}
+#liangyou-orchard .lyo-end-addr-en { margin-top: 4px; font: 400 .88rem/1.4 Georgia, var(--serif); }
+#liangyou-orchard .lyo-end-copy { margin-top: 14px; font: 400 .84rem/1.4 Georgia, var(--serif); }
+@media (pointer: coarse) { #liangyou-orchard .lyo-end-links a { min-height: 44px; } }
+
+/* 平板 */
+@media (max-width: 900px) {
+  #liangyou-orchard .lyo-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #liangyou-orchard .lyo-hero-left { display: none; }
+  #liangyou-orchard .lyo-hero-photo { aspect-ratio: 3 / 2; min-height: 0; }
+  #liangyou-orchard .lyo-hero-right { justify-content: end; padding: 40px var(--edge) 48px; gap: 0 14px; }
+  #liangyou-orchard .lyo-hero-right h1 { font-size: clamp(2.6rem, 9vw, 3.6rem); }
+  #liangyou-orchard .lyo-place .lyo-statement,
+  #liangyou-orchard .lyo-place-cols { grid-column: 1 / -1; }
+  #liangyou-orchard .lyo-season { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #liangyou-orchard .lyo-product-visual { min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+/* 手機 */
+@media (max-width: 640px) {
+  #liangyou-orchard .lyo-nav-list li:not(:last-child) { display: none; }
+  #liangyou-orchard .lyo-hero-photo { aspect-ratio: 4 / 5; }
+  #liangyou-orchard .lyo-place-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #liangyou-orchard .lyo-figures > div { padding-right: 8px; }
+  #liangyou-orchard .lyo-figures > div + div { padding-left: 8px; }
+  #liangyou-orchard .lyo-figures dd { font-size: 2.2rem; }
+  #liangyou-orchard .lyo-cal-grid { grid-template-columns: 4.4em repeat(12, minmax(0, 1fr)); font-size: .64rem; }
+  #liangyou-orchard .lyo-work .lyo-statement { grid-column: 1 / -1; }
+  #liangyou-orchard .lyo-shot-a { grid-column: 1 / -1; }
+  #liangyou-orchard .lyo-shot-b { grid-column: 4 / -1; margin-top: 56px; }
+  #liangyou-orchard .lyo-shot-c { grid-column: 1 / 10; margin-top: 56px; }
+  #liangyou-orchard .lyo-shot-d { grid-column: 4 / -1; margin-top: 56px; }
+  #liangyou-orchard .lyo-grower-photo { grid-column: 1 / 10; }
+  #liangyou-orchard .lyo-grower-copy { grid-column: 1 / -1; margin-top: 40px; }
+  #liangyou-orchard .lyo-arrive-img { grid-column: 1 / -1; }
+  #liangyou-orchard .lyo-arrive-copy { grid-column: 1 / -1; grid-row: 2; margin: -32px 0 0 16px; }
+  #liangyou-orchard .lyo-end-grid { grid-template-columns: 2.4em minmax(0, 1fr); }
+  #liangyou-orchard .lyo-end-brand,
+  #liangyou-orchard .lyo-end-addr-zh { grid-column: 1 / -1; justify-self: start; margin-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #liangyou-orchard * { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+
+/* =========================================================
+   動態（參考 Motion Library）。只有 motion.js 在 <html> 加上
+   .lyo-motion 時才啟用；減少動態效果或沒有 JS 時，畫面直接是完成狀態。
+   ========================================================= */
+#liangyou-orchard .lyo-frame { position: relative; overflow: hidden; }
+#liangyou-orchard .lyo-frame img { width: 100%; height: 100%; object-fit: cover; }
+#liangyou-orchard .lyo-arrive-img img { aspect-ratio: auto; }
+
+/* 低飽和喚醒：照片滑過時恢復色彩 */
+#liangyou-orchard :is(.lyo-shot, .lyo-arrive) img { transition: filter .8s ease; }
+#liangyou-orchard :is(.lyo-shot, .lyo-arrive):hover img { filter: saturate(1.05) contrast(1); }
+
+/* 連結底線滑入 */
+#liangyou-orchard .lyo-nav-list a {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  transition: background-size .45s cubic-bezier(.2, .7, .2, 1);
+}
+#liangyou-orchard .lyo-nav-list a:hover { text-decoration: none; background-size: 100% 1px; }
+#liangyou-orchard :is(.lyo-line-link, .lyo-cta-link) span[aria-hidden] { display: inline-block; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+#liangyou-orchard :is(.lyo-line-link, .lyo-cta-link):hover span[aria-hidden] { transform: translateX(8px); }
+
+/* 晨霧漂移：首屏上兩層慢慢橫移的霧 */
+
+/* 導覽列：往下捲隱藏、往上捲出現 */
+#liangyou-orchard .lyo-head { transition: transform .5s cubic-bezier(.2, .7, .2, 1), visibility .5s; }
+#liangyou-orchard .lyo-head[data-hidden] { transform: translateY(-100%); }
+
+
+/* 緩慢推鏡（Ken Burns） */
+.lyo-motion #liangyou-orchard .lyo-hero-img { animation: lyo-kenburns 22s ease-out both; }
+@keyframes lyo-kenburns { from { transform: scale(1.04); } to { transform: scale(1); } }
+
+/* 逐行揭示：大標題每一行從遮罩下方升起 */
+#liangyou-orchard .lyo-ln { display: block; overflow: hidden; padding-block: .08em .16em; margin-block: -.08em -.16em; }
+#liangyou-orchard .lyo-ln > span { display: block; }
+.lyo-motion #liangyou-orchard [data-lines] .lyo-ln > span {
+  transform: translateY(105%);
+  transition: transform 1.1s cubic-bezier(.19, 1, .22, 1);
+  transition-delay: calc(var(--i, 0) * 120ms + var(--d, 0ms));
+}
+.lyo-motion #liangyou-orchard [data-lines].is-in .lyo-ln > span { transform: none; }
+
+/* 柔和上浮 */
+.lyo-motion #liangyou-orchard [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(.19, 1, .22, 1);
+  transition-delay: var(--d, 0ms);
+}
+.lyo-motion #liangyou-orchard [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 模糊對焦：首屏副標 */
+.lyo-motion #liangyou-orchard [data-focus] { opacity: 0; filter: blur(10px); transition: opacity 1.4s ease, filter 1.4s ease; transition-delay: var(--d, 0ms); }
+.lyo-motion #liangyou-orchard [data-focus].is-in { opacity: 1; filter: none; }
+
+/* 圖片遮罩揭示＋圖框內視差 */
+.lyo-motion #liangyou-orchard .lyo-frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.77, 0, .18, 1); }
+.lyo-motion #liangyou-orchard .lyo-frame.is-in { clip-path: inset(0 0 0 0); }
+.lyo-motion #liangyou-orchard .lyo-frame img {
+  transform: translateY(var(--py, 0px)) scale(1.18);
+  transition: scale 1.6s cubic-bezier(.19, 1, .22, 1);
+  will-change: transform;
+}
+.lyo-motion #liangyou-orchard .lyo-frame.is-in img { scale: .93; }
+
+/* 佔位框：柔邊遮罩揭示 */
+.lyo-motion #liangyou-orchard .lyo-ph[data-reveal] { transform: none; clip-path: inset(0 0 100% 0); transition: opacity .6s ease, clip-path 1.3s cubic-bezier(.77, 0, .18, 1); }
+.lyo-motion #liangyou-orchard .lyo-ph[data-reveal].is-in { clip-path: inset(0); }
+
+/* 時間軸延伸：產季線條依序畫出 */
+.lyo-motion #liangyou-orchard .lyo-cal-cell { transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--m) * 45ms); }
+.lyo-motion #liangyou-orchard .lyo-calendar.is-in .lyo-cal-cell { transform: none; }
+
+/* 細線延伸：分隔線從左畫到右 */
+.lyo-motion #liangyou-orchard .lyo-figures { border-top-color: transparent; position: relative; }
+.lyo-motion #liangyou-orchard .lyo-figures::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(.77, 0, .18, 1);
+}
+.lyo-motion #liangyou-orchard .lyo-figures.is-in::before { transform: none; }
+
+/* 捲動逐字點亮：果農引言 */
+#liangyou-orchard .lyo-ch { transition: opacity .3s linear; }
+.lyo-motion #liangyou-orchard [data-ink] .lyo-ch { opacity: .16; }
+.lyo-motion #liangyou-orchard [data-ink] .lyo-ch.on { opacity: 1; }
+
+/* 合計數字更新時輕跳 */
+@keyframes lyo-tick { from { opacity: .2; transform: translateY(.4em); } to { opacity: 1; transform: none; } }
+.lyo-motion #liangyou-orchard .lyo-total.tick,
+.lyo-motion #liangyou-orchard .lyo-box-count.tick { display: inline-block; animation: lyo-tick .45s cubic-bezier(.2, .7, .2, 1); }
+.lyo-motion #liangyou-orchard .lyo-total.tick { display: block; }
+
+/* 滾輪加速跑馬燈：CTA 上方的產地字帶 */
+#liangyou-orchard .lyo-marquee {
+  overflow: hidden;
+  margin-top: var(--gap);
+  padding: 18px 0;
+  border-block: 1px solid var(--rule);
+  white-space: nowrap;
+}
+#liangyou-orchard .lyo-marquee-track { display: inline-flex; gap: 2.4em; font: 500 clamp(1.6rem, 4vw, 3.2rem)/1.2 var(--serif); letter-spacing: .1em; color: var(--muted); will-change: transform; }
+#liangyou-orchard .lyo-marquee-track span::after { content: "・"; margin-left: 2.4em; color: var(--accent); }
