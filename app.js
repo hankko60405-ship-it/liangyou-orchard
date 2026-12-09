@@ -3,41 +3,41 @@
   // LINE 官方帳號 ID（含 @），例如 "@liangyou"。留空時按鈕會改成複製訂購訊息。
   const LINE_ID = "@606scepg";
 
-  // 六種主打商品。months 是可出貨的月份；除水蜜桃外，產期與規格皆為暫定，請農場確認。
+  // 主打蔬果商品。months 是可出貨的月份；除水蜜桃外，產期與規格皆為暫定，請農場確認。
   // unit 是計量單位（顆或斤）；image 留空會顯示佔位框，拿到實拍照後填入 assets/ 裡的檔名。
   const PRODUCTS = [
     {
-      id: "plum", name: "良友李子", months: [6, 7], seasonText: "6–7 月",
+      id: "plum", name: "李子", months: [6, 7], seasonText: "6–7 月",
       desc: "高山李子果皮深紅、果肉多汁，酸甜分明。初夏最早上市的一批。",
       sizes: [3, 5], unit: "斤", image: "", imageAlt: "", placeholder: "李子特寫照片（待提供）",
       color: "#8a3456", soft: "#efdbe3",
     },
     {
-      id: "peach", name: "良友水蜜桃", months: [7, 8], seasonText: "7–8 月",
+      id: "peach", name: "水蜜桃", months: [7, 8], seasonText: "7–8 月",
       desc: "陳宏福專精的梨山水蜜桃，香甜多汁、品質穩定。全程套袋，7–8 月採收。",
       sizes: [6, 8], unit: "顆", image: "assets/peach-detail.jpg", imageAlt: "白桃果皮帶著紅暈，切開後露出淡色果肉", placeholder: "",
       color: "#e08f86", soft: "#f6e0d8",
     },
     {
-      id: "cabbage", name: "良友高麗菜", months: [6, 7, 8, 9, 10, 11, 12], seasonText: "6–12 月",
+      id: "cabbage", name: "高麗菜", months: [6, 7, 8, 9, 10, 11, 12], seasonText: "6–12 月",
       desc: "夏天平地種不好的高麗菜，在梨山涼爽的氣候裡長得緊實，葉片脆甜。一年採收兩到三批。",
       sizes: [2, 4], unit: "顆", image: "", imageAlt: "", placeholder: "高麗菜照片（待提供）",
       color: "#6b8a4a", soft: "#e2ebd5",
     },
     {
-      id: "pear", name: "良友甘露梨・雪梨", months: [10, 11, 12], seasonText: "10–12 月",
+      id: "pear", name: "甘露梨・雪梨", months: [10, 11, 12], seasonText: "10–12 月",
       desc: "甘露梨和雪梨兩個品種，果肉細緻、水分多，咬下去清脆。",
       sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甘露梨、雪梨特寫照片（待提供）",
       color: "#b39a3e", soft: "#efe8cc",
     },
     {
-      id: "apple", name: "良友蜜蘋果", months: [10, 11, 12], seasonText: "10–12 月",
+      id: "apple", name: "蜜蘋果", months: [10, 11, 12], seasonText: "10–12 月",
       desc: "高山日照足、夜裡冷，蜜蘋果脆口、香氣濃，熟透的果心會出現蜜。",
       sizes: [9, 12], unit: "顆", image: "", imageAlt: "", placeholder: "蜜蘋果特寫照片（待提供）",
       color: "#b5362f", soft: "#f3d8d2",
     },
     {
-      id: "persimmon", name: "良友甜柿", months: [10, 11, 12], seasonText: "10–12 月",
+      id: "persimmon", name: "甜柿", months: [10, 11, 12], seasonText: "10–12 月",
       desc: "脆甜的甜柿，削了皮就能吃。入秋後山上溫差大，甜度慢慢堆起來。",
       sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甜柿特寫照片（待提供）",
       color: "#cf6a2c", soft: "#f4dcc6",
@@ -111,7 +111,7 @@
     for (const p of PRODUCTS) {
       const name = document.createElement("span");
       name.className = "lyo-cal-name";
-      name.textContent = p.name.replace("良友", "");
+      name.textContent = p.name;
       name.style.setProperty("--cell", p.color);
       name.prepend(icon(p.id));
       cells.push(name);
@@ -193,7 +193,7 @@
       btn.type = "button";
       btn.className = "lyo-tab";
       btn.dataset.id = p.id;
-      btn.textContent = p.name.replace("良友", "");
+      btn.textContent = p.name;
       btn.prepend(icon(p.id));
       if (isInSeason(p)) {
         const mark = document.createElement("small");

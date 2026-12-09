@@ -396,13 +396,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-arrive .lyo-statement { font-size: clamp(2rem, 4.2vw, 3.6rem); }
 #liangyou-orchard .lyo-care > div {
   display: grid;
-  grid-template-columns: 4.5em minmax(0, 1fr);
+  grid-template-columns: 8.5em minmax(0, 1fr);
   gap: 12px;
   padding: 12px 0;
   border-top: 1px solid var(--rule);
   font-size: .92rem;
 }
 #liangyou-orchard .lyo-care dt { font: 400 1rem/1.8 var(--serif); letter-spacing: .14em; }
+#liangyou-orchard .lyo-care dt span { white-space: nowrap; }
 #liangyou-orchard .lyo-care dd { color: var(--muted); }
 #liangyou-orchard .lyo-note { color: var(--muted); font-size: .74rem; }
 
