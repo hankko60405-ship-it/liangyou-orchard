@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Liangyou Orchard | Bring Lishan Home · Prototype</title>
+  <meta name="description" content="Seasonal peaches, Asian pears, apples, persimmons, plums, and highland cabbage from Hong-Fu Chen's orchard in Lishan, Taiwan.">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="app.js" defer></script>
+  <script src="../motion.js" defer></script>
+</head>
+<body>
+<div id="liangyou-orchard" lang="en">
+
+  <header class="lyo-head">
+    <a class="lyo-brand" href="#lyo-top">Liangyou Orchard</a>
+    <nav aria-label="Page navigation">
+      <ul class="lyo-nav-list">
+        <li><a href="#lyo-place">Lishan</a></li>
+        <li><a href="#lyo-work">Orchard</a></li>
+        <li><a href="#lyo-grower">Grower</a></li>
+        <li><a href="#lyo-season">Produce</a></li>
+        <li><a href="#lyo-order">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1｜首屏：三欄（左：品牌與導覽／中：梨山照片／右：直排標題） -->
+    <section class="lyo-hero" id="lyo-top" aria-labelledby="lyo-hero-title">
+      <div class="lyo-hero-left">
+        <a class="lyo-logo" href="#lyo-top" aria-label="Liangyou Orchard">
+          <span class="lyo-logo-zh" aria-hidden="true">良友</span>
+          <span class="lyo-logo-sub" aria-hidden="true">鮮果農場</span>
+          <span class="lyo-logo-en" aria-hidden="true">LIANGYOU ORCHARD</span>
+        </a>
+        <nav aria-label="Homepage navigation">
+          <ul class="lyo-hero-nav">
+            <li><a href="#lyo-place">Lishan</a></li>
+            <li><a href="#lyo-work">At the orchard</a></li>
+            <li><a href="#lyo-grower">Meet the grower</a></li>
+            <li><a href="#lyo-season">Seasonal produce</a></li>
+            <li><a href="#lyo-order">Order</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="lyo-hero-photo">
+        <img class="lyo-hero-img" width="2000" height="1333" src="../assets/lishan-panorama.jpg" alt="Orchards and villages on the misty slopes of Lishan" fetchpriority="high">
+      </div>
+      <div class="lyo-hero-right">
+        <h1 id="lyo-hero-title">Bring Lishan<br>home.</h1>
+        <p class="lyo-meta">Lishan, Taichung · 2,000 m</p>
+        <p class="lyo-hero-side">We bag each fruit by hand, pick it ripe, and ship it straight from our mountainside orchard.</p>
+      </div>
+    </section>
+
+    <!-- 2｜這個地方 -->
+    <section class="lyo-place" id="lyo-place" aria-labelledby="lyo-place-title">
+      <p class="lyo-kicker">01 · The place</p>
+      <h2 id="lyo-place-title" class="lyo-statement">Early mist.<br>Slow ripening.</h2>
+      <div class="lyo-place-cols">
+        <p>Our orchard sits about 2,000 metres up in Lishan. Mornings are often misty, days are sunny, and nights are cool. The fruit ripens slowly and builds sweetness as it grows.</p>
+        <p>Early summer brings plums, followed by peaches and highland cabbage. Asian pears, apples, and sweet persimmons come with autumn. Each crop ships during its own season.</p>
+      </div>
+      <dl class="lyo-figures">
+        <div><dt>Years growing peaches</dt><dd data-count="20" data-suffix="+">20+</dd></div>
+        <div><dt>Organic compost</dt><dd data-count="99.9" data-decimals="1" data-suffix="%">99.9%</dd></div>
+        <div><dt>Bagged before harvest</dt><dd data-count="2" data-suffix="×">2×</dd></div>
+      </dl>
+      <figure class="lyo-calendar" aria-labelledby="lyo-cal-title">
+        <figcaption id="lyo-cal-title">Harvest calendar <span>Dates vary with the weather</span></figcaption>
+        <div class="lyo-cal-grid" data-calendar></div>
+      </figure>
+    </section>
+
+    <!-- 3｜果園的一年：錯落排版，不用格子 -->
+    <section class="lyo-work" id="lyo-work" aria-labelledby="lyo-work-title">
+      <p class="lyo-kicker">02 · At the orchard</p>
+      <h2 id="lyo-work-title" class="lyo-statement">Bagging fruit,<br>one by one.</h2>
+
+      <figure class="lyo-shot lyo-shot-a">
+        <div class="lyo-frame"><img width="1800" height="1013" src="../assets/bagging-branch.jpg" alt="White paper fruit bags with red lettering on the branches" loading="lazy" decoding="async"></div>
+        <figcaption><b>Bagging</b>Starting in June, we protect each fruit from insects with a paper bag. We bag the fruit twice before harvest.</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-b">
+        <div class="lyo-ph" data-ph="Thinning photo to come"></div>
+        <figcaption><b>Thinning</b>Once fruit begins to form in May, we leave just a few on each branch so the remaining fruit has more room and nutrients to grow.</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-c">
+        <div class="lyo-frame"><img width="1066" height="1600" src="../assets/bagged-fruit.jpg" alt="Sunlight falling through leaves onto fruit covered in yellow paper bags" loading="lazy" decoding="async"></div>
+        <figcaption><b>Compost</b>We compost farm waste and return it to the orchard soil. The compost we use is 99.9% organic.</figcaption>
+      </figure>
+
+      <figure class="lyo-shot lyo-shot-d">
+        <div class="lyo-ph" data-ph="Harvest photo to come"></div>
+        <figcaption><b>Harvest</b>We harvest peaches in July and August, after observing the required safety intervals for crop treatments. We sort, pack, and ship them that day.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4｜種果的人（內容整理自林山農選的農場介紹） -->
+    <section class="lyo-grower" id="lyo-grower" aria-labelledby="lyo-grower-title">
+      <div class="lyo-ph lyo-grower-photo" data-ph="Grower portrait to come"></div>
+      <div class="lyo-grower-copy">
+        <p class="lyo-kicker">03 · Meet the grower</p>
+        <p class="lyo-grower-line">Peaches have been his craft<br>for over twenty years.</p>
+        <h2 id="lyo-grower-title">Hong-Fu Chen<span>Liangyou Orchard, Lishan</span></h2>
+        <p class="lyo-grower-note">Hong-Fu Chen joined his parents growing highland fruit in Lishan after finishing junior high. After more than two decades of growing peaches, he is known locally for his expertise. He oversees how the trees are fed and treated and when the fruit is picked. For orders or questions about the harvest, contact the grower on LINE.</p>
+      </div>
+    </section>
+
+    <!-- 5｜當季果物：app.js 依月份決定主角 -->
+    <section class="lyo-season" id="lyo-season" aria-labelledby="lyo-product-name">
+      <div class="lyo-product-visual" data-product-visual></div>
+      <div class="lyo-picker" id="lyo-order">
+        <p class="lyo-kicker">04 · Seasonal produce</p>
+        <div class="lyo-tabs" role="group" aria-label="Choose produce" data-tabs></div>
+        <p class="lyo-status" data-product-status></p>
+        <h2 id="lyo-product-name" class="lyo-product-name" data-product-name></h2>
+        <p class="lyo-product-desc" data-product-desc></p>
+
+        <div class="lyo-row">
+          <p class="lyo-row-label" id="lyo-select-label">Per box</p>
+          <div class="lyo-choices" role="group" aria-labelledby="lyo-select-label" data-choices></div>
+        </div>
+        <div class="lyo-row">
+          <p class="lyo-row-label" id="lyo-count-label">Boxes</p>
+          <div class="lyo-counter" role="group" aria-labelledby="lyo-count-label">
+            <button class="lyo-count-btn" type="button" data-step="-1" aria-label="Remove one box">−</button>
+            <span class="lyo-box-count" aria-hidden="true">1</span>
+            <button class="lyo-count-btn" type="button" data-step="1" aria-label="Add one box">+</button>
+          </div>
+        </div>
+        <p class="lyo-total" aria-live="polite" aria-atomic="true"></p>
+
+        <a class="lyo-line-link" data-line href="#" target="_blank" rel="noopener">
+          <span data-line-label>Order on LINE</span><span aria-hidden="true"> →</span>
+        </a>
+        <p class="lyo-line-preview">Message: <span data-line-message></span></p>
+        <p class="lyo-next">For upcoming harvests, you can prepare a pre-order. LINE notifications are planned for the start of the season.</p>
+      </div>
+    </section>
+
+    <!-- 6｜收到時的樣子（保存方式為草稿） -->
+    <section class="lyo-arrive" aria-labelledby="lyo-arrive-title">
+      <div class="lyo-frame lyo-arrive-img"><img width="1450" height="816" src="../assets/table-scene.jpg" alt="A kraft paper fruit box being set down on a dining table" loading="lazy" decoding="async"></div>
+      <div class="lyo-arrive-copy">
+        <p class="lyo-kicker">05 · When it arrives</p>
+        <h2 id="lyo-arrive-title" class="lyo-statement">Open the box.<br>Taste the mountains.</h2>
+        <dl class="lyo-care">
+          <div><dt>Peaches and plums</dt><dd>Leave them at room temperature until slightly soft and fragrant, then chill for an hour or two before eating.</dd></div>
+          <div><dt>Asian pears and apples</dt><dd>Refrigerate them in a bag to keep them crisp longer.</dd></div>
+          <div><dt>Persimmons</dt><dd>Enjoy them right away if you like them crisp, or refrigerate them to keep them longer.</dd></div>
+          <div><dt>Cabbage</dt><dd>Wrap the whole head and refrigerate it. Peel off the outer leaves as you need them.</dd></div>
+          <div><dt>Unpacking</dt><dd>Each fruit is packed separately. Open the box when it arrives so the fruit can breathe.</dd></div>
+        </dl>
+        <p class="lyo-note">Illustrative photo. An orchard unboxing photo is still to come.</p>
+      </div>
+    </section>
+
+    <!-- 產地字帶（跑馬燈，捲動越快跑越快） -->
+    <div class="lyo-marquee" aria-hidden="true">
+      <div class="lyo-marquee-track" data-marquee>
+        <span>Lishan</span><span>Morning mist</span><span>Bagged by hand</span><span>Picked ripe</span><span>Orchard direct</span><span>Plums</span><span>Peaches</span><span>Cabbages</span><span>Asian pears</span><span>Apples</span><span>Persimmons</span>
+      </div>
+    </div>
+
+    <!-- 7｜LINE -->
+    <section class="lyo-cta" aria-labelledby="lyo-cta-title">
+      <h2 id="lyo-cta-title">Questions?<br>Ask the grower.</h2>
+      <a class="lyo-cta-link" data-line-plain href="#" target="_blank" rel="noopener">Find Liangyou Orchard on LINE<span aria-hidden="true"> →</span></a>
+    </section>
+  </main>
+
+  <!-- 結尾：參考 Shinpaku 的中軸線頁尾 -->
+  <footer class="lyo-end" aria-label="Footer">
+    <a class="lyo-mark" href="#lyo-top" aria-label="Liangyou Orchard, back to the top">
+      <span class="lyo-mark-zh" aria-hidden="true">良友</span>
+      <span class="lyo-mark-en" aria-hidden="true">( Liangyou )</span>
+    </a>
+
+    <div class="lyo-end-grid">
+      <p class="lyo-end-brand">Liangyou Orchard</p>
+      <ul class="lyo-end-links">
+        <li><a href="#lyo-place">Lishan</a></li>
+        <li><a href="#lyo-work">At the orchard</a></li>
+        <li><a href="#lyo-grower">Meet the grower</a></li>
+        <li><a href="#lyo-season">Seasonal produce</a></li>
+        <li><a href="#lyo-order">Order</a></li>
+      </ul>
+
+      <ul class="lyo-end-links lyo-end-social">
+        <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span aria-hidden="true"> ↗</span></a></li>
+      </ul>
+
+      <p class="lyo-end-note">Some images are illustrative.</p>
+
+      <!-- 地址為佔位，○ 的部分待農場提供後替換 -->
+      <p class="lyo-end-addr-zh">Lishan Village, Heping District</p>
+      <p class="lyo-end-addr-en">Taichung City 424, Taiwan</p>
+      <p class="lyo-end-copy">© Liangyou Orchard</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
