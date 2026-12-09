@@ -7,37 +7,37 @@
   // unit 是計量單位（顆或斤）；image 留空會顯示佔位框，拿到實拍照後填入 assets/ 裡的檔名。
   const PRODUCTS = [
     {
-      id: "plum", name: "梨山李子", months: [6, 7], seasonText: "6–7 月",
+      id: "plum", name: "良友李子", months: [6, 7], seasonText: "6–7 月",
       desc: "高山李子果皮深紅、果肉多汁，酸甜分明。初夏最早上市的一批。",
       sizes: [3, 5], unit: "斤", image: "", imageAlt: "", placeholder: "李子特寫照片（待提供）",
       color: "#8a3456", soft: "#efdbe3",
     },
     {
-      id: "peach", name: "梨山水蜜桃", months: [7, 8], seasonText: "7–8 月",
+      id: "peach", name: "良友水蜜桃", months: [7, 8], seasonText: "7–8 月",
       desc: "陳宏福專精的梨山水蜜桃，香甜多汁、品質穩定。全程套袋，7–8 月採收。",
       sizes: [6, 8], unit: "顆", image: "assets/peach-detail.jpg", imageAlt: "白桃果皮帶著紅暈，切開後露出淡色果肉", placeholder: "",
       color: "#e08f86", soft: "#f6e0d8",
     },
     {
-      id: "cabbage", name: "梨山高麗菜", months: [6, 7, 8, 9, 10], seasonText: "6–10 月",
+      id: "cabbage", name: "良友高麗菜", months: [6, 7, 8, 9, 10], seasonText: "6–10 月",
       desc: "夏天平地種不好的高麗菜，在梨山涼爽的氣候裡長得緊實，葉片脆甜。一年採收兩到三批。",
       sizes: [2, 4], unit: "顆", image: "", imageAlt: "", placeholder: "高麗菜照片（待提供）",
       color: "#6b8a4a", soft: "#e2ebd5",
     },
     {
-      id: "pear", name: "梨山水梨", months: [8, 9, 10], seasonText: "8–10 月",
+      id: "pear", name: "良友水梨", months: [8, 9, 10], seasonText: "8–10 月",
       desc: "果肉細緻、水分多，咬下去清脆。冰過再吃最消暑。",
       sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "水梨特寫照片（待提供）",
       color: "#b39a3e", soft: "#efe8cc",
     },
     {
-      id: "apple", name: "梨山蘋果", months: [9, 10, 11], seasonText: "9–11 月",
+      id: "apple", name: "良友蘋果", months: [9, 10, 11], seasonText: "9–11 月",
       desc: "高山日照足、夜裡冷，蘋果脆口、香氣濃，熟透的果心會出現蜜。",
       sizes: [9, 12], unit: "顆", image: "", imageAlt: "", placeholder: "蘋果特寫照片（待提供）",
       color: "#b5362f", soft: "#f3d8d2",
     },
     {
-      id: "persimmon", name: "梨山甘柿", months: [10, 11, 12], seasonText: "10–12 月",
+      id: "persimmon", name: "良友甘柿", months: [10, 11, 12], seasonText: "10–12 月",
       desc: "脆甜的甘柿，削了皮就能吃。入秋後山上溫差大，甜度慢慢堆起來。",
       sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甘柿特寫照片（待提供）",
       color: "#cf6a2c", soft: "#f4dcc6",
@@ -72,6 +72,26 @@
   let boxSize = featured.sizes[0];
   let boxes = 1;
 
+  // ---- 水果線條圖示（24×24，細線，顏色跟著文字或商品色） ----
+  const ICON_PATHS = {
+    apple: "M12 7.5c-1.6-1.2-4.6-1.3-6 .8-1.6 2.4-.8 6.6 1.2 9.2 1.3 1.7 2.6 2.4 4.8 1.4 2.2 1 3.5.3 4.8-1.4 2-2.6 2.8-6.8 1.2-9.2-1.4-2.1-4.4-2-6-.8ZM12 7.5c0-1.6.4-3 1.4-4M12.6 5.2c1.2-1.4 2.9-1.6 4-1.1-.6 1.3-2.2 2-4 1.1Z",
+    pear: "M12 6c-1.3 0-2.2 1-2.3 2.6-.1 1.7-.7 2.6-1.8 3.9C6.6 14 6.4 16.6 8 18.4c1.8 2 6.2 2 8 0 1.6-1.8 1.4-4.4.1-5.9-1.1-1.3-1.7-2.2-1.8-3.9C14.2 7 13.3 6 12 6ZM12 6c.1-1.3.6-2.3 1.4-3M12.9 4.4c1-.9 2.4-1 3.3-.5-.6 1-1.9 1.4-3.3.5Z",
+    persimmon: "M4.5 13.2c0-3.3 3.4-5.4 7.5-5.4s7.5 2.1 7.5 5.4-3.4 6.3-7.5 6.3-7.5-3-7.5-6.3ZM12 8.6 9 6.8l.8 2.6M12 8.6l3-1.8-.8 2.6M12 8.6V5.6M9.4 9.1l-3 .3M14.6 9.1l3 .3",
+    plum: "M12 8c3.6 0 6 2.6 6 5.8S15.6 20 12 20s-6-2.9-6-6.2S8.4 8 12 8ZM12 8.4c-1.2 2.4-1.2 6.6 0 11.2M12 8c0-1.5.3-2.7 1-3.6",
+    peach: "M12 8.2c-1.8-1.4-6.5-.9-7 3.6-.5 4.4 2.6 8 7 8s7.5-3.6 7-8c-.5-4.5-5.2-5-7-3.6ZM12 8.2c-1.6 2.8-1.6 7.3.3 11.6M12 8.2c.8-2 2.8-3.4 5.2-3.2-.7 2.1-2.8 3.4-5.2 3.2Z",
+    cabbage: "M12 4.5c4.4 0 7.5 3.2 7.5 7.5s-3.1 7.5-7.5 7.5-7.5-3.2-7.5-7.5S7.6 4.5 12 4.5ZM12 19.5c-2.8-2-3.8-5.2-3-8.6M12 19.5c2.8-2 3.8-5.2 3-8.6M12 19.5v-10M7 8.2c2.4.4 4 1.6 5 3.3 1-1.7 2.6-2.9 5-3.3",
+  };
+  function icon(id) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "lyo-icon");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", ICON_PATHS[id]);
+    svg.append(path);
+    return svg;
+  }
+
   // ---- 產季表 ----
   function drawCalendar() {
     const grid = $("[data-calendar]");
@@ -80,13 +100,20 @@
       const head = document.createElement("span");
       head.className = "lyo-cal-month";
       head.textContent = m;
-      if (m === month) head.dataset.now = "";
+      if (m === month) {
+        head.dataset.now = "";
+        const tag = document.createElement("small");
+        tag.textContent = "現在";
+        head.prepend(tag);
+      }
       cells.push(head);
     }
     for (const p of PRODUCTS) {
       const name = document.createElement("span");
       name.className = "lyo-cal-name";
-      name.textContent = p.name.replace("梨山", "");
+      name.textContent = p.name.replace("良友", "");
+      name.style.setProperty("--cell", p.color);
+      name.prepend(icon(p.id));
       cells.push(name);
       for (let m = 1; m <= 12; m++) {
         const cell = document.createElement("span");
@@ -97,6 +124,18 @@
         cells.push(cell);
       }
     }
+    // 現在這個月：整欄淡色底，從月份一路貫穿到最後一列
+    // 每格都給固定位置，底色欄才不會擠掉其他格子
+    cells.forEach((cell, i) => {
+      cell.style.gridRow = String(Math.floor(i / 13) + 1);
+      cell.style.gridColumn = String((i % 13) + 1);
+    });
+    const band = document.createElement("span");
+    band.className = "lyo-cal-band";
+    band.style.gridColumn = String(month + 1);
+    band.style.gridRow = "1 / " + (PRODUCTS.length + 2);
+    band.setAttribute("aria-hidden", "true");
+    cells.push(band);
     grid.replaceChildren(...cells);
     grid.setAttribute("role", "img");
     grid.setAttribute("aria-label", PRODUCTS.map((p) => p.name + " " + p.seasonText).join("，") + "。現在是 " + month + " 月。");
@@ -152,7 +191,8 @@
       btn.type = "button";
       btn.className = "lyo-tab";
       btn.dataset.id = p.id;
-      btn.textContent = p.name.replace("梨山", "");
+      btn.textContent = p.name.replace("良友", "");
+      btn.prepend(icon(p.id));
       if (isInSeason(p)) {
         const mark = document.createElement("small");
         mark.textContent = "當季";
