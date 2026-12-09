@@ -36,7 +36,7 @@
     ".lyo-kicker", ".lyo-place-cols > p", ".lyo-figures > div", ".lyo-shot figcaption",
     ".lyo-grower h2", ".lyo-grower-note", ".lyo-tabs",".lyo-product-desc", ".lyo-row", ".lyo-total", ".lyo-price",
     ".lyo-line-link", ".lyo-line-preview", ".lyo-next", ".lyo-care > div", ".lyo-note",
-    ".lyo-cta-link", ".lyo-ph", ".lyo-mark", ".lyo-end-grid > *",
+    ".lyo-cta-link", ".lyo-access-addr", ".lyo-route > div", ".lyo-route-note", ".lyo-map-link", ".lyo-map", ".lyo-gmap", ".lyo-band", ".lyo-ph", ".lyo-mark", ".lyo-end-grid > *",
   ];
   $$(fadeTargets.join(",")).forEach((el) => {
     if (el.closest(".lyo-hero")) return;

@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex">
   <title>良友鮮果農場｜把梨山，帶回家・試作版</title>
   <meta name="description" content="梨山良友鮮果農場，陳宏福自產自銷。水梨、蘋果、甘柿、李子、水蜜桃與高山高麗菜，一顆一顆套袋、熟了才摘，用 LINE 直接向果農訂購。">
-  <link rel="stylesheet" href="styles.css?v=price-note">
-  <script src="app.js?v=price-note" defer></script>
-  <script src="motion.js?v=price-note" defer></script>
+  <link rel="stylesheet" href="styles.css?v=access-map">
+  <script src="app.js?v=access-map" defer></script>
+  <script src="motion.js?v=access-map" defer></script>
 </head>
 <body>
 <div id="liangyou-orchard" lang="zh-Hant">
@@ -22,6 +22,7 @@
         <li><a href="#lyo-grower">果農</a></li>
         <li><a href="#lyo-season">當季</a></li>
         <li><a href="#lyo-order">訂購</a></li>
+        <li><a href="#lyo-access">怎麼來</a></li>
       </ul>
     </nav>
   </header>
@@ -42,6 +43,7 @@
             <li><a href="#lyo-grower">種果的人</a></li>
             <li><a href="#lyo-season">六種主打</a></li>
             <li><a href="#lyo-order">訂購</a></li>
+            <li><a href="#lyo-access">怎麼來</a></li>
           </ul>
         </nav>
       </div>
@@ -74,6 +76,12 @@
         <div class="lyo-cal-grid" data-calendar></div>
       </figure>
     </section>
+
+    <!-- 視覺帶：超寬的梨山稜線照片，滿版 -->
+    <figure class="lyo-band">
+      <img width="2000" height="340" src="assets/lishan-ridge-wide.jpg" alt="午後陽光照在梨山的山坡上，一層層的果園、菜園與農舍" loading="lazy" decoding="async">
+      <figcaption>梨山　山坡上的果園與農舍</figcaption>
+    </figure>
 
     <!-- 3｜果園的一年：錯落排版，不用格子 -->
     <section class="lyo-work" id="lyo-work" aria-labelledby="lyo-work-title">
@@ -162,6 +170,68 @@
       </div>
     </section>
 
+    <!-- 6｜怎麼來：簡易區域圖＋Google 地圖（路線為草稿，請農場確認） -->
+    <section class="lyo-access" id="lyo-access" aria-labelledby="lyo-access-title">
+      <div class="lyo-access-copy">
+        <p class="lyo-kicker">06　怎麼來</p>
+        <h2 id="lyo-access-title" class="lyo-statement">在中橫公路上，<br>雲的高度。</h2>
+        <p class="lyo-access-addr">424 臺中市和平區梨山里○○路○○號</p>
+        <dl class="lyo-route">
+          <div><dt>從臺中</dt><dd>國道 6 號到埔里，接台 14 甲線經合歡山、大禹嶺，再轉台 8 線到梨山。山路彎多，約 3.5–4 小時。</dd></div>
+          <div><dt>從宜蘭</dt><dd>走台 7 甲線經棲蘭、武陵，約 3 小時。</dd></div>
+          <div><dt>大眾運輸</dt><dd>臺中、宜蘭都有客運到梨山，班次很少，出發前請先查詢時刻。</dd></div>
+        </dl>
+        <p class="lyo-route-note">山區天候多變，冬季可能結冰或封路，上山前請確認路況。來訪請先用 LINE 聯繫。</p>
+        <a class="lyo-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A2%A8%E5%B1%B1+%E8%87%BA%E4%B8%AD%E5%B8%82%E5%92%8C%E5%B9%B3%E5%8D%80" target="_blank" rel="noopener">在 Google 地圖開啟<span aria-hidden="true"> ↗</span></a>
+      </div>
+      <figure class="lyo-map">
+        <svg class="lyo-map-svg" viewBox="0 0 760 640" role="img" aria-labelledby="lyo-map-svg-title">
+          <title id="lyo-map-svg-title">簡易區域圖：梨山位於臺灣中部、臺中市和平區的山區，沿台8線中橫公路，往北接台7甲線到武陵、宜蘭，往南經大禹嶺接台14甲線到合歡山、埔里。</title>
+          <defs>
+            <pattern id="lyo-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+              <line x1="0" y1="3" x2="6" y2="3" stroke="var(--accent)" stroke-width="1"/>
+            </pattern>
+            <clipPath id="lyo-zoom-clip"><circle cx="560" cy="300" r="170"/></clipPath>
+          </defs>
+          <polygon class="lyo-map-land" points="294.3,32.5 330.0,58.0 372.5,81.8 347.0,109.0 350.4,151.5 338.5,177.0 307.9,256.9 290.9,321.5 270.5,406.5 228.0,466.0 185.5,534.0 177.0,610.5 156.6,605.4 131.1,530.6 100.5,508.5 78.4,488.1 58.0,423.5 58.0,358.9 69.9,287.5 103.9,239.9 120.9,207.6 139.6,177.0 177.0,134.5 188.9,109.0 216.1,75.0 270.5,54.6"/>
+          <polygon points="120.9,207.6 139.6,177.0 194.0,185.5 253.5,171.9 279.0,194.0 262.0,228.0 211.0,222.9 177.0,248.4 137.9,245.0 112.4,233.1" fill="url(#lyo-hatch)" stroke="var(--accent)" stroke-width="1"/>
+          <text class="lyo-map-en" x="83.5" y="100.5">TAIWAN</text>
+          <text class="lyo-map-label lyo-map-accent" x="171.0" y="260.1" text-anchor="middle">臺中市</text>
+          <text class="lyo-map-small" x="171.0" y="274.1" text-anchor="middle">和平區</text>
+          <text class="lyo-map-range" x="205.9" y="347.0">中央山脈</text>
+          <line x1="245.0" y1="211.0" x2="393.4" y2="266.0" class="lyo-map-leader"/>
+          <circle cx="245.0" cy="211.0" r="4" fill="var(--ink)"/>
+
+          <circle cx="560" cy="300" r="170" class="lyo-map-zoom"/>
+          <g clip-path="url(#lyo-zoom-clip)">
+            <path class="lyo-road" d="M360,350 C440,340 500,320 560,300"/>
+            <path class="lyo-road" d="M560,300 C590,340 610,390 630,425 C670,420 720,400 780,380"/>
+            <path class="lyo-road lyo-road-sub" d="M630,425 C610,460 590,490 570,530"/>
+            <path class="lyo-road lyo-road-sub" d="M560,300 C580,240 610,180 670,100"/>
+            <circle cx="630" cy="425" r="3.5" fill="var(--ink)"/>
+            <circle cx="588" cy="352" r="3.5" fill="none" stroke="var(--ink)"/>
+            <circle cx="612" cy="196" r="3.5" fill="none" stroke="var(--ink)"/>
+          </g>
+          <rect x="553" y="293" width="14" height="14" fill="var(--accent)"/>
+          <text class="lyo-map-label" x="544" y="286" text-anchor="end">梨山</text>
+          <text class="lyo-map-small" x="544" y="302" text-anchor="end">良友鮮果農場</text>
+          <text class="lyo-map-small" x="600" y="356">福壽山農場</text>
+          <text class="lyo-map-small" x="624" y="200">武陵農場</text>
+          <text class="lyo-map-small" x="640" y="430">大禹嶺</text>
+          <text class="lyo-map-road" x="404" y="372">台8線　往德基水庫</text>
+          <text class="lyo-map-road" x="652" y="170">台7甲線</text>
+          <text class="lyo-map-road" x="652" y="188">往宜蘭</text>
+          <text class="lyo-map-road" x="668" y="372">台8線　往花蓮</text>
+          <text class="lyo-map-road" x="510" y="450">台14甲線</text>
+          <text class="lyo-map-road" x="510" y="468">往合歡山・埔里</text>
+          <text class="lyo-map-ring" x="560" y="114" text-anchor="middle">海拔約 2,000 公尺・中橫公路上</text>
+        </svg>
+      </figure>
+      <div class="lyo-gmap">
+        <iframe title="梨山的 Google 地圖" src="https://www.google.com/maps?q=%E6%A2%A8%E5%B1%B1%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%92%8C%E5%B9%B3%E5%8D%80&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
     <!-- 產地字帶（跑馬燈，捲動越快跑越快） -->
     <div class="lyo-marquee" aria-hidden="true">
       <div class="lyo-marquee-track" data-marquee>
@@ -189,8 +259,9 @@
         <li><a href="#lyo-place">梨山</a></li>
         <li><a href="#lyo-work">果園的一年</a></li>
         <li><a href="#lyo-grower">種果的人</a></li>
-        <li><a href="#lyo-season">當季果物</a></li>
+        <li><a href="#lyo-season">六種主打</a></li>
         <li><a href="#lyo-order">訂購</a></li>
+        <li><a href="#lyo-access">怎麼來</a></li>
       </ul>
 
       <ul class="lyo-end-links lyo-end-social">
