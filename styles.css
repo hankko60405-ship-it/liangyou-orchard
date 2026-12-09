@@ -84,10 +84,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 400 1.02rem/1 var(--serif);
-  letter-spacing: .22em;
   text-decoration: none;
 }
+#liangyou-orchard .lyo-brand img { display: block; width: auto; height: 34px; }
 #liangyou-orchard .lyo-nav-list { display: flex; gap: 0 clamp(4px, 2vw, 28px); }
 #liangyou-orchard .lyo-nav-list a {
   display: inline-flex;
