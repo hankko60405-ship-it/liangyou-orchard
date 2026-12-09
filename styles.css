@@ -370,6 +370,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 }
 #liangyou-orchard .lyo-line-link:hover { text-decoration-thickness: 2px; }
 #liangyou-orchard .lyo-line-preview { margin-top: 6px; color: var(--muted); font-size: .78rem; }
+#liangyou-orchard .lyo-price { margin: -4px 0 28px; color: var(--muted); font-size: .84rem; line-height: 1.8; letter-spacing: .06em; }
 #liangyou-orchard .lyo-next { margin-top: 48px; color: var(--muted); font-size: .86rem; letter-spacing: .06em; }
 
 /* 6 收到時 */

@@ -20,7 +20,7 @@
     },
     {
       id: "cabbage", name: "梨山高麗菜", months: [6, 7, 8, 9, 10], seasonText: "6–10 月",
-      desc: "夏天平地種不好的高麗菜，在梨山涼爽的氣候裡長得緊實，葉片脆甜。",
+      desc: "夏天平地種不好的高麗菜，在梨山涼爽的氣候裡長得緊實，葉片脆甜。一年採收兩到三批。",
       sizes: [2, 4], unit: "顆", image: "", imageAlt: "", placeholder: "高麗菜照片（待提供）",
       color: "#6b8a4a", soft: "#e2ebd5",
     },
@@ -190,7 +190,7 @@
   function orderText() {
     const prefix = inSeason ? "我想訂" : "我想預訂";
     const u = featured.unit;
-    return "你好，" + prefix + "「" + featured.name + "」" + boxSize + " " + u + "裝 " + boxes + " 盒（共 " + boxes * boxSize + " " + u + "）。";
+    return "你好，" + prefix + "「" + featured.name + "」" + boxSize + " " + u + "裝 " + boxes + " 盒（共 " + boxes * boxSize + " " + u + "），想請問今年的價格。";
   }
 
   function update() {
