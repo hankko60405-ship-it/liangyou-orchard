@@ -209,7 +209,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-calendar figcaption span { color: var(--muted); font: .76rem/1 system-ui, sans-serif; letter-spacing: .08em; }
 #liangyou-orchard .lyo-cal-grid {
   display: grid;
-  grid-template-columns: 7em repeat(12, minmax(0, 1fr));
+  grid-template-columns: minmax(7em, max-content) repeat(12, minmax(0, 1fr)); column-gap: 0;
   align-items: center;
   row-gap: 14px;
   font-size: .76rem;
@@ -231,7 +231,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   background: color-mix(in srgb, var(--accent) 9%, transparent);
   border-left: 2px solid var(--accent);
 }
-#liangyou-orchard .lyo-cal-name { display: inline-flex; align-items: center; gap: 8px; font: 400 .92rem/1 var(--serif); white-space: nowrap; }
+#liangyou-orchard .lyo-cal-name { display: inline-flex; align-items: center; gap: 8px; padding-right: 14px; font: 400 .92rem/1 var(--serif); white-space: nowrap; }
 #liangyou-orchard .lyo-cal-name .lyo-icon { width: 20px; height: 20px; color: var(--cell); }
 #liangyou-orchard .lyo-cal-cell { height: 1px; background: var(--rule); }
 #liangyou-orchard .lyo-cal-cell[data-on] { height: 8px; background: var(--cell); }
@@ -307,7 +307,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   justify-content: center;
   padding: clamp(48px, 7vw, 112px) var(--edge);
 }
-#liangyou-orchard .lyo-tabs { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; margin: 18px 0 28px; border-bottom: 1px solid var(--rule); }
+#liangyou-orchard .lyo-tabs { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 14px; margin: 18px 0 28px; border-bottom: 1px solid var(--rule); }
 #liangyou-orchard .lyo-tab {
   display: inline-flex; align-items: center; gap: 4px;
   min-height: 44px; padding: 0; border: 0; background: none;
@@ -325,6 +325,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   font: 300 clamp(3rem, 7vw, 6.4rem)/1.08 var(--serif);
   letter-spacing: .04em;
 }
+#liangyou-orchard .lyo-product-name[data-long] { font-size: clamp(2.2rem, 3.4vw, 3.5rem); }
 #liangyou-orchard .lyo-product-desc { max-width: 24em; margin-top: 20px; color: var(--muted); font-size: .95rem; }
 #liangyou-orchard .lyo-row {
   display: grid;
@@ -589,7 +590,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   #liangyou-orchard .lyo-figures > div { padding-right: 8px; }
   #liangyou-orchard .lyo-figures > div + div { padding-left: 8px; }
   #liangyou-orchard .lyo-figures dd { font-size: 2.2rem; }
-  #liangyou-orchard .lyo-cal-grid { grid-template-columns: 6em repeat(12, minmax(0, 1fr)); font-size: .64rem; }
+  #liangyou-orchard .lyo-cal-grid { grid-template-columns: minmax(6em, max-content) repeat(12, minmax(0, 1fr)); font-size: .64rem; }
   #liangyou-orchard .lyo-cal-name { gap: 4px; }
   #liangyou-orchard .lyo-cal-name .lyo-icon { width: 16px; height: 16px; }
   #liangyou-orchard .lyo-cal-month small { font-size: .56rem; letter-spacing: 0; }

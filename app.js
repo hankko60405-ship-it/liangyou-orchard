@@ -19,27 +19,27 @@
       color: "#e08f86", soft: "#f6e0d8",
     },
     {
-      id: "cabbage", name: "良友高麗菜", months: [6, 7, 8, 9, 10], seasonText: "6–10 月",
+      id: "cabbage", name: "良友高麗菜", months: [6, 7, 8, 9, 10, 11, 12], seasonText: "6–12 月",
       desc: "夏天平地種不好的高麗菜，在梨山涼爽的氣候裡長得緊實，葉片脆甜。一年採收兩到三批。",
       sizes: [2, 4], unit: "顆", image: "", imageAlt: "", placeholder: "高麗菜照片（待提供）",
       color: "#6b8a4a", soft: "#e2ebd5",
     },
     {
-      id: "pear", name: "良友水梨", months: [8, 9, 10], seasonText: "8–10 月",
-      desc: "果肉細緻、水分多，咬下去清脆。冰過再吃最消暑。",
-      sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "水梨特寫照片（待提供）",
+      id: "pear", name: "良友甘露梨・雪梨", months: [10, 11, 12], seasonText: "10–12 月",
+      desc: "甘露梨和雪梨兩個品種，果肉細緻、水分多，咬下去清脆。",
+      sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甘露梨、雪梨特寫照片（待提供）",
       color: "#b39a3e", soft: "#efe8cc",
     },
     {
-      id: "apple", name: "良友蘋果", months: [9, 10, 11], seasonText: "9–11 月",
-      desc: "高山日照足、夜裡冷，蘋果脆口、香氣濃，熟透的果心會出現蜜。",
-      sizes: [9, 12], unit: "顆", image: "", imageAlt: "", placeholder: "蘋果特寫照片（待提供）",
+      id: "apple", name: "良友蜜蘋果", months: [10, 11, 12], seasonText: "10–12 月",
+      desc: "高山日照足、夜裡冷，蜜蘋果脆口、香氣濃，熟透的果心會出現蜜。",
+      sizes: [9, 12], unit: "顆", image: "", imageAlt: "", placeholder: "蜜蘋果特寫照片（待提供）",
       color: "#b5362f", soft: "#f3d8d2",
     },
     {
-      id: "persimmon", name: "良友甘柿", months: [10, 11, 12], seasonText: "10–12 月",
-      desc: "脆甜的甘柿，削了皮就能吃。入秋後山上溫差大，甜度慢慢堆起來。",
-      sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甘柿特寫照片（待提供）",
+      id: "persimmon", name: "良友甜柿", months: [10, 11, 12], seasonText: "10–12 月",
+      desc: "脆甜的甜柿，削了皮就能吃。入秋後山上溫差大，甜度慢慢堆起來。",
+      sizes: [8, 12], unit: "顆", image: "", imageAlt: "", placeholder: "甜柿特寫照片（待提供）",
       color: "#cf6a2c", soft: "#f4dcc6",
     },
   ];
@@ -145,7 +145,9 @@
   function drawProduct() {
     root.style.setProperty("--fruit", featured.color);
     root.style.setProperty("--fruit-soft", featured.soft);
-    $("[data-product-name]").textContent = featured.name;
+    const nameEl = $("[data-product-name]");
+    nameEl.textContent = featured.name;
+    nameEl.toggleAttribute("data-long", featured.name.length > 6);
     $("[data-product-desc]").textContent = featured.desc;
     $("[data-product-status]").textContent = inSeason
       ? "現在正熟　" + featured.seasonText
