@@ -131,6 +131,18 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   object-fit: cover;
   object-position: 50% 58%;
 }
+#liangyou-orchard .lyo-preview-label {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 16px;
+  inset-inline-start: 16px;
+  padding: .25em .65em;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.5;
+  letter-spacing: .14em;
+}
 #liangyou-orchard .lyo-hero-right {
   display: grid;
   grid-template-columns: auto auto;
