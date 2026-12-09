@@ -77,20 +77,29 @@
     }
   }
 
+  // 以 clip-path 完全遮住的元素（照片框、佔位框），桌機 Chrome 會判定為「不在畫面內」，
+  // 所以改觀察它的外層，再把狀態套回元素本身。
+  const watchNodeOf = (el) => (el.matches(".lyo-frame, .lyo-ph") ? el.parentElement : el);
+  const targetsOf = new Map();
   const enter = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) setInView(entry.target, true);
+      if (entry.isIntersecting) targetsOf.get(entry.target).forEach((el) => setInView(el, true));
     }
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
   const leave = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) setInView(entry.target, false);
+      if (!entry.isIntersecting) targetsOf.get(entry.target).forEach((el) => setInView(el, false));
     }
   });
   [hero, ...$$("[data-lines]:not(h1), [data-reveal], .lyo-frame, .lyo-calendar, .lyo-figures, [data-count]").filter((el) => !hero.contains(el))]
     .forEach((el) => {
-      enter.observe(el);
-      leave.observe(el);
+      const node = watchNodeOf(el);
+      if (!targetsOf.has(node)) {
+        targetsOf.set(node, new Set());
+        enter.observe(node);
+        leave.observe(node);
+      }
+      targetsOf.get(node).add(el);
     });
 
   // ---- 數據捲到才計數 ----
