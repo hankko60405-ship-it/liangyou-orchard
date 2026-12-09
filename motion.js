@@ -45,31 +45,53 @@
     el.style.setProperty("--d", Math.max(0, siblings.indexOf(el)) * 110 + "ms");
   });
 
-  // ---- 首屏：載入後依序出現 ----
+  // ---- 首屏：每次進入畫面都依序出現 ----
+  const hero = root.querySelector(".lyo-hero");
+  const heroTitle = hero.querySelector("h1");
   const meta = root.querySelector(".lyo-hero .lyo-meta");
   const side = root.querySelector(".lyo-hero-side");
   meta.dataset.focus = ""; meta.style.setProperty("--d", "200ms");
   side.dataset.focus = ""; side.style.setProperty("--d", "900ms");
-  root.querySelector("h1").style.setProperty("--d", "350ms");
+  heroTitle.style.setProperty("--d", "350ms");
   const left = root.querySelector(".lyo-hero-left");
   left.dataset.reveal = ""; left.style.setProperty("--d", "500ms");
-  setTimeout(() => {
-    [meta, side, left, root.querySelector("h1")].forEach((el) => el.classList.add("is-in"));
-  }, 60);
+  const heroParts = [meta, side, left, heroTitle];
 
   // ---- 產季表格子加上月份序號，用來錯開畫線 ----
   $$(".lyo-cal-cell").forEach((cell, i) => cell.style.setProperty("--m", i % 12));
 
-  // ---- 進入畫面就觸發 ----
-  const io = new IntersectionObserver((entries) => {
+  // ---- 進入畫面播放，完全離開才重設 ----
+  const countFrames = new WeakMap();
+  function setInView(el, inView) {
+    if (el.classList.contains("is-in") === inView) return;
+    el.toggleAttribute("data-replay-reset", !inView);
+    el.classList.toggle("is-in", inView);
+    if (el === hero) heroParts.forEach((part) => setInView(part, inView));
+
+    if (!el.dataset.count) return;
+    if (inView) {
+      countUp(el);
+    } else if (countFrames.has(el)) {
+      cancelAnimationFrame(countFrames.get(el));
+      countFrames.delete(el);
+    }
+  }
+
+  const enter = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-in");
-      if (entry.target.dataset.count) countUp(entry.target);
-      io.unobserve(entry.target);
+      if (entry.isIntersecting) setInView(entry.target, true);
     }
   }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-  $$("[data-lines]:not(h1), [data-reveal], .lyo-frame, .lyo-calendar, .lyo-figures, [data-count]").forEach((el) => io.observe(el));
+  const leave = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) setInView(entry.target, false);
+    }
+  });
+  [hero, ...$$("[data-lines]:not(h1), [data-reveal], .lyo-frame, .lyo-calendar, .lyo-figures, [data-count]").filter((el) => !hero.contains(el))]
+    .forEach((el) => {
+      enter.observe(el);
+      leave.observe(el);
+    });
 
   // ---- 數據捲到才計數 ----
   function countUp(el) {
@@ -83,7 +105,8 @@
       const t = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - t, 4);
       el.textContent = fmt.format(t < 1 ? target * eased : target) + suffix;
-      if (t < 1) requestAnimationFrame(step);
+      if (t < 1) countFrames.set(el, requestAnimationFrame(step));
+      else countFrames.delete(el);
     })(start);
   }
 

@@ -632,9 +632,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-head[data-hidden] { transform: translateY(-100%); }
 
 
-/* 緩慢推鏡（Ken Burns） */
-.lyo-motion #liangyou-orchard .lyo-hero-img { animation: lyo-kenburns 22s ease-out both; }
+/* 緩慢推鏡只在首屏可見時往返播放。 */
+.lyo-motion #liangyou-orchard .lyo-hero-img { animation: lyo-kenburns 22s ease-in-out infinite alternate paused; }
+.lyo-motion #liangyou-orchard .lyo-hero.is-in .lyo-hero-img { animation-play-state: running; }
 @keyframes lyo-kenburns { from { transform: scale(1.04); } to { transform: scale(1); } }
+
+/* 元素離開視窗後立即回到進場起點。 */
+.lyo-motion #liangyou-orchard [data-replay-reset],
+.lyo-motion #liangyou-orchard [data-replay-reset]::before,
+.lyo-motion #liangyou-orchard [data-replay-reset] * { transition: none !important; }
 
 /* 逐行揭示：大標題每一行從遮罩下方升起 */
 #liangyou-orchard .lyo-ln { display: block; overflow: hidden; padding-block: .08em .16em; margin-block: -.08em -.16em; }
