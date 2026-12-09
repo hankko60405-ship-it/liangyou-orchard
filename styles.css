@@ -51,7 +51,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   font-variant-numeric: tabular-nums;
 }
 #liangyou-orchard .lyo-statement {
-  font: 500 clamp(2.4rem, 6.4vw, 5.6rem)/1.2 var(--serif);
+  font: 300 clamp(2.4rem, 6.4vw, 5.6rem)/1.2 var(--serif);
   letter-spacing: .06em;
 }
 #liangyou-orchard .lyo-ph {
@@ -84,7 +84,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font: 600 1.02rem/1 var(--serif);
+  font: 400 1.02rem/1 var(--serif);
   letter-spacing: .22em;
   text-decoration: none;
 }
@@ -143,7 +143,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard h1 {
   grid-column: 2; grid-row: 1;
   writing-mode: vertical-rl;
-  font: 500 clamp(2.8rem, 4.6vw, 4.6rem)/1.25 var(--serif);
+  font: 300 clamp(2.8rem, 4.6vw, 4.6rem)/1.25 var(--serif);
   letter-spacing: .1em;
 }
 #liangyou-orchard .lyo-hero .lyo-meta {
@@ -168,19 +168,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 @media (min-width: 901px) {
   #liangyou-orchard .lyo-head { position: fixed; inset: 0 0 auto; }
   #liangyou-orchard .lyo-head[data-over-hero] { transform: translateY(-100%); visibility: hidden; }
-}
-
-#liangyou-orchard .lyo-preview-label {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 16px;
-  inset-inline-start: 16px;
-  padding: .25em .65em;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: .875rem;
-  line-height: 1.5;
-  letter-spacing: .14em;
 }
 
 /* 2 這個地方 */
@@ -218,7 +205,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-calendar { grid-column: 1 / -1; margin-top: clamp(56px, 8vw, 96px); }
 #liangyou-orchard .lyo-calendar figcaption {
   margin-bottom: 16px;
-  font: 500 1rem/1.4 var(--serif);
+  font: 400 1rem/1.4 var(--serif);
   letter-spacing: .2em;
 }
 #liangyou-orchard .lyo-calendar figcaption span { color: var(--muted); font: .76rem/1 system-ui, sans-serif; letter-spacing: .08em; }
@@ -231,7 +218,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 }
 #liangyou-orchard .lyo-cal-month { color: var(--muted); font-variant-numeric: tabular-nums; }
 #liangyou-orchard .lyo-cal-month[data-now] { color: var(--accent); font-weight: 700; }
-#liangyou-orchard .lyo-cal-name { font: 500 .92rem/1 var(--serif); white-space: nowrap; }
+#liangyou-orchard .lyo-cal-name { font: 400 .92rem/1 var(--serif); white-space: nowrap; }
 #liangyou-orchard .lyo-cal-cell { height: 1px; background: var(--rule); }
 #liangyou-orchard .lyo-cal-cell[data-on] { height: 8px; background: var(--cell); }
 #liangyou-orchard .lyo-cal-cell[data-on][data-now] { outline: 1px solid var(--ink); outline-offset: 3px; }
@@ -247,7 +234,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   color: var(--muted);
   font-size: .9rem;
 }
-#liangyou-orchard .lyo-shot figcaption b { color: var(--ink); font: 500 1rem/1.8 var(--serif); letter-spacing: .2em; }
+#liangyou-orchard .lyo-shot figcaption b { color: var(--ink); font: 400 1rem/1.8 var(--serif); letter-spacing: .2em; }
 #liangyou-orchard .lyo-shot-a { grid-column: 1 / 8; }
 #liangyou-orchard .lyo-shot-a img { aspect-ratio: 4 / 3; }
 #liangyou-orchard .lyo-shot-b { grid-column: 9 / 13; align-self: start; margin-top: clamp(80px, 16vw, 260px); }
@@ -268,7 +255,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-grower-photo { grid-column: 1 / 6; aspect-ratio: 3 / 4; background: #cdd6cb; }
 #liangyou-orchard .lyo-grower-copy { grid-column: 7 / 13; display: grid; gap: 28px; }
 #liangyou-orchard .lyo-grower-line {
-  font: 500 clamp(1.7rem, 3.6vw, 3rem)/1.5 var(--serif);
+  font: 300 clamp(1.7rem, 3.6vw, 3rem)/1.5 var(--serif);
   letter-spacing: .04em;
 }
 #liangyou-orchard .lyo-grower h2 {
@@ -277,7 +264,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   gap: 16px;
   padding-top: 20px;
   border-top: 1px solid var(--ink);
-  font: 500 1.4rem/1.4 var(--serif);
+  font: 400 1.4rem/1.4 var(--serif);
   letter-spacing: .3em;
 }
 #liangyou-orchard .lyo-grower h2 span { color: var(--muted); font: .8rem/1 system-ui, sans-serif; letter-spacing: .16em; }
@@ -309,7 +296,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-tab {
   display: inline-flex; align-items: baseline; gap: 4px;
   min-height: 44px; padding: 0; border: 0; background: none;
-  color: var(--muted); font: 500 1.02rem/1 var(--serif); letter-spacing: .1em; cursor: pointer;
+  color: var(--muted); font: 400 1.02rem/1 var(--serif); letter-spacing: .1em; cursor: pointer;
   box-shadow: inset 0 -2px 0 transparent; transition: color .2s, box-shadow .2s;
 }
 #liangyou-orchard .lyo-tab small { color: var(--accent); font: 600 .62rem/1 system-ui, sans-serif; letter-spacing: .08em; }
@@ -319,7 +306,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-status { margin-bottom: 10px; color: var(--accent); font-size: .82rem; letter-spacing: .16em; }
 #liangyou-orchard .lyo-product-name {
   margin-top: 20px;
-  font: 500 clamp(3rem, 7vw, 6.4rem)/1.08 var(--serif);
+  font: 300 clamp(3rem, 7vw, 6.4rem)/1.08 var(--serif);
   letter-spacing: .04em;
 }
 #liangyou-orchard .lyo-product-desc { max-width: 24em; margin-top: 20px; color: var(--muted); font-size: .95rem; }
@@ -336,7 +323,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-choices { display: flex; flex-wrap: wrap; gap: 0 28px; }
 #liangyou-orchard .lyo-choice {
   color: var(--muted);
-  font: 500 1.5rem/1 var(--serif);
+  font: 400 1.5rem/1 var(--serif);
   letter-spacing: .06em;
   text-underline-offset: 10px;
 }
@@ -347,12 +334,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-box-count {
   min-width: 2ch;
   text-align: center;
-  font: 500 1.5rem/1 var(--serif);
+  font: 400 1.5rem/1 var(--serif);
   font-variant-numeric: tabular-nums;
 }
 #liangyou-orchard .lyo-total {
   margin-top: 28px;
-  font: 500 clamp(1.3rem, 2.4vw, 1.8rem)/1.4 var(--serif);
+  font: 300 clamp(1.3rem, 2.4vw, 1.8rem)/1.4 var(--serif);
   letter-spacing: .06em;
   font-variant-numeric: tabular-nums;
 }
@@ -363,7 +350,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   min-height: 44px;
   margin-top: 20px;
   color: var(--accent);
-  font: 600 1.2rem/1.4 var(--serif);
+  font: 400 1.2rem/1.4 var(--serif);
   letter-spacing: .12em;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -398,7 +385,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   border-top: 1px solid var(--rule);
   font-size: .92rem;
 }
-#liangyou-orchard .lyo-care dt { font: 500 1rem/1.8 var(--serif); letter-spacing: .14em; }
+#liangyou-orchard .lyo-care dt { font: 400 1rem/1.8 var(--serif); letter-spacing: .14em; }
 #liangyou-orchard .lyo-care dd { color: var(--muted); }
 #liangyou-orchard .lyo-note { color: var(--muted); font-size: .74rem; }
 
@@ -408,14 +395,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   gap: 40px;
   padding: calc(var(--gap) + 48px) var(--edge) var(--gap);
 }
-#liangyou-orchard .lyo-cta h2 { font: 500 clamp(2.8rem, 8vw, 7.4rem)/1.12 var(--serif); letter-spacing: .04em; }
+#liangyou-orchard .lyo-cta h2 { font: 300 clamp(2.8rem, 8vw, 7.4rem)/1.12 var(--serif); letter-spacing: .04em; }
 #liangyou-orchard .lyo-cta-link {
   justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--accent);
-  font: 600 clamp(1.2rem, 2.4vw, 1.8rem)/1.4 var(--serif);
+  font: 300 clamp(1.2rem, 2.4vw, 1.8rem)/1.4 var(--serif);
   letter-spacing: .12em;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -441,7 +428,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 }
 #liangyou-orchard .lyo-mark-zh {
   writing-mode: vertical-rl;
-  font: 600 clamp(2.4rem, 3.6vw, 3rem)/1 var(--serif);
+  font: 300 clamp(2.4rem, 3.6vw, 3rem)/1 var(--serif);
   letter-spacing: .04em;
   color: transparent;
   -webkit-text-stroke: 1.2px var(--ink);
@@ -480,7 +467,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   display: inline-flex;
   align-items: center;
   min-height: 30px;
-  font: 500 1rem/1.2 var(--serif);
+  font: 400 1rem/1.2 var(--serif);
   letter-spacing: .08em;
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 4px) / 0 1px no-repeat;
@@ -491,11 +478,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-end-note { margin-top: 20px; color: var(--muted); font-size: .78rem; letter-spacing: .08em; }
 #liangyou-orchard .lyo-end-addr-zh {
   margin-top: clamp(32px, 4vw, 48px);
-  font: 500 .92rem/1.4 var(--serif);
+  font: 400 .92rem/1.4 var(--serif);
   letter-spacing: .08em;
 }
-#liangyou-orchard .lyo-end-addr-en { margin-top: 4px; font: 400 .88rem/1.4 Georgia, var(--serif); }
-#liangyou-orchard .lyo-end-copy { margin-top: 14px; font: 400 .84rem/1.4 Georgia, var(--serif); }
+#liangyou-orchard .lyo-end-addr-en { margin-top: 4px; font: 400 .88rem/1.4 var(--latin); }
+#liangyou-orchard .lyo-end-copy { margin-top: 14px; font: 400 .84rem/1.4 var(--latin); }
 @media (pointer: coarse) { #liangyou-orchard .lyo-end-links a { min-height: 44px; } }
 
 /* 視覺帶：超寬照片 */
@@ -517,15 +504,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 }
 #liangyou-orchard .lyo-access-copy { grid-column: 1 / 6; align-self: end; }
 #liangyou-orchard .lyo-access .lyo-statement { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
-#liangyou-orchard .lyo-access-addr { margin-top: 28px; font: 500 1rem/1.6 var(--serif); letter-spacing: .08em; }
+#liangyou-orchard .lyo-access-addr { margin-top: 28px; font: 400 1rem/1.6 var(--serif); letter-spacing: .08em; }
 #liangyou-orchard .lyo-route { margin-top: 28px; border-top: 1px solid var(--rule); }
 #liangyou-orchard .lyo-route > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-#liangyou-orchard .lyo-route dt { font: 500 .9rem/1.8 var(--serif); letter-spacing: .1em; }
+#liangyou-orchard .lyo-route dt { font: 400 .9rem/1.8 var(--serif); letter-spacing: .1em; }
 #liangyou-orchard .lyo-route dd { color: var(--muted); font-size: .9rem; line-height: 1.8; }
 #liangyou-orchard .lyo-route-note { margin-top: 16px; color: var(--muted); font-size: .8rem; line-height: 1.8; }
 #liangyou-orchard .lyo-map-link {
   display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px;
-  font: 500 .95rem/1 var(--serif); letter-spacing: .1em; text-decoration: none;
+  font: 400 .95rem/1 var(--serif); letter-spacing: .1em; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat;
 }
 #liangyou-orchard .lyo-map { grid-column: 6 / -1; }
@@ -536,7 +523,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-road { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 #liangyou-orchard .lyo-road-sub { stroke: #8a958e; stroke-width: 2; }
 #liangyou-orchard .lyo-map-svg text { fill: var(--ink); font-family: var(--serif); }
-#liangyou-orchard .lyo-map-label { font-size: 20px; font-weight: 600; letter-spacing: .12em; }
+#liangyou-orchard .lyo-map-label { font-size: 20px; font-weight: 400; letter-spacing: .12em; }
 #liangyou-orchard .lyo-map-accent { fill: var(--accent); }
 #liangyou-orchard .lyo-map-svg .lyo-map-accent { fill: var(--accent); }
 #liangyou-orchard .lyo-map-small { font-size: 14px; letter-spacing: .08em; }
@@ -544,7 +531,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 #liangyou-orchard .lyo-map-svg .lyo-map-road { fill: var(--muted); }
 #liangyou-orchard .lyo-map-range { font-size: 15px; letter-spacing: .3em; writing-mode: vertical-rl; }
 #liangyou-orchard .lyo-map-svg .lyo-map-range { fill: var(--muted); }
-#liangyou-orchard .lyo-map-en { font: 600 14px Georgia, serif; letter-spacing: .3em; }
+#liangyou-orchard .lyo-map-en { font: 300 14px var(--latin); letter-spacing: .3em; }
 #liangyou-orchard .lyo-map-ring { font-size: 14px; letter-spacing: .2em; }
 #liangyou-orchard .lyo-gmap { grid-column: 1 / -1; margin-top: clamp(48px, 6vw, 80px); aspect-ratio: 21 / 9; background: var(--mist); }
 #liangyou-orchard .lyo-gmap iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(.6) contrast(.95); }
@@ -717,5 +704,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   border-block: 1px solid var(--rule);
   white-space: nowrap;
 }
-#liangyou-orchard .lyo-marquee-track { display: inline-flex; gap: 2.4em; font: 500 clamp(1.6rem, 4vw, 3.2rem)/1.2 var(--serif); letter-spacing: .1em; color: var(--muted); will-change: transform; }
+#liangyou-orchard .lyo-marquee-track { display: inline-flex; gap: 2.4em; font: 300 clamp(1.6rem, 4vw, 3.2rem)/1.2 var(--serif); letter-spacing: .1em; color: var(--muted); will-change: transform; }
 #liangyou-orchard .lyo-marquee-track span::after { content: "・"; margin-left: 2.4em; color: var(--accent); }
