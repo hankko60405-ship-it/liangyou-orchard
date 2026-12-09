@@ -423,11 +423,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 
 /* 結尾：Shinpaku 式中軸頁尾 */
 #liangyou-orchard .lyo-end {
+  --footer-paper: #e4dfd9;
   display: grid;
   justify-items: center;
   align-content: start;
   padding: clamp(56px, 6vw, 88px) var(--edge) clamp(40px, 5vw, 64px);
-  background: #e4dfd9;
+  background: var(--footer-paper);
 }
 #liangyou-orchard .lyo-mark {
   display: flex;
@@ -509,6 +510,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 
 /* 手機 */
 @media (max-width: 640px) {
+  /* Outline the filled glyph silhouette so overlapping strokes leave no seams. */
+  #liangyou-orchard .lyo-mark-zh {
+    --outline-ink: var(--ink);
+    color: var(--footer-paper);
+    -webkit-text-stroke: 0;
+    text-shadow:
+      1px 0 var(--outline-ink), -1px 0 var(--outline-ink),
+      0 1px var(--outline-ink), 0 -1px var(--outline-ink),
+      .7px .7px var(--outline-ink), -.7px .7px var(--outline-ink),
+      .7px -.7px var(--outline-ink), -.7px -.7px var(--outline-ink);
+  }
   #liangyou-orchard .lyo-nav-list li:not(:last-child) { display: none; }
   #liangyou-orchard .lyo-hero-photo { aspect-ratio: 4 / 5; }
   #liangyou-orchard .lyo-place-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
