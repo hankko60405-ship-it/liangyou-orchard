@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=address">
-  <script src="app.js?v=address" defer></script>
-  <script src="motion.js?v=address" defer></script>
+  <link rel="stylesheet" href="styles.css?v=film">
+  <script src="app.js?v=film" defer></script>
+  <script src="motion.js?v=film" defer></script>
 </head>
 <body>
 <div id="liangyou-orchard" lang="zh-Hant">
@@ -56,6 +56,22 @@
         <h1 id="lyo-hero-title">把梨山，<br>帶回家。</h1>
         <p class="lyo-meta">臺中・和平・梨山　海拔二千公尺</p>
         <p class="lyo-hero-side">山上的果園，一顆一顆套袋，冷藏快遞。不經盤商，由果園直接出貨。</p>
+      </div>
+    </section>
+
+    <!-- 影片：良友字標動態（網站版，結尾不放 QR code；捲到才靜音播放） -->
+    <section class="lyo-film" aria-label="品牌影片">
+      <video class="lyo-film-video" data-film width="1920" height="1080" muted playsinline preload="metadata"
+        poster="assets/video/liangyou-film-poster.jpg"
+        aria-label="品牌影片：一筆一筆寫出良友，穿插果箱與梨山的照片和網站上的句子，最後是梨山與「把梨山，帶回家。」">
+        <source src="assets/video/liangyou-film.mp4" type="video/mp4">
+      </video>
+      <div class="lyo-film-bar">
+        <p class="lyo-kicker">良友　字標影片　21 秒</p>
+        <div class="lyo-film-ctrl">
+          <button type="button" class="lyo-film-btn" data-film-play aria-pressed="false">播放</button>
+          <button type="button" class="lyo-film-btn" data-film-sound aria-pressed="false">開聲音</button>
+        </div>
       </div>
     </section>
 

@@ -170,6 +170,35 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   #liangyou-orchard .lyo-head[data-over-hero] { transform: translateY(-100%); visibility: hidden; }
 }
 
+/* 影片：滿版，底色與網站同一個米白，影片邊緣會融進頁面 */
+#liangyou-orchard .lyo-film { padding: var(--gap) 0 0; }
+#liangyou-orchard .lyo-film-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+  object-fit: cover;
+}
+#liangyou-orchard .lyo-film-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px var(--edge) 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--rule);
+}
+#liangyou-orchard .lyo-film-ctrl { display: flex; gap: 0 24px; }
+#liangyou-orchard .lyo-film-btn {
+  color: var(--muted);
+  font: 400 .95rem/1 var(--serif);
+  letter-spacing: .12em;
+  text-underline-offset: 8px;
+}
+#liangyou-orchard .lyo-film-btn:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+#liangyou-orchard .lyo-film-btn[aria-pressed="true"] { color: var(--ink); }
+
 /* 2 這個地方 */
 #liangyou-orchard :is(.lyo-place, .lyo-work, .lyo-arrive) {
   display: grid;

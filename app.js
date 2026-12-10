@@ -313,4 +313,45 @@
   drawTabs();
   restore();
   select(featured, true);
+  setupFilm();
 })();
+
+// 品牌影片：捲到畫面一半才靜音播放，捲走就暫停；播完停在最後一格，按「重播」再看一次。
+// 開啟「減少動態效果」時不自動播放，只顯示封面，按「播放」才開始。
+function setupFilm() {
+  const video = document.querySelector("[data-film]");
+  if (!video) return;
+  const playBtn = document.querySelector("[data-film-play]");
+  const soundBtn = document.querySelector("[data-film-sound]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let userPaused = reduce, ended = false, visible = false;
+
+  const label = () => {
+    playBtn.textContent = ended ? "重播" : video.paused ? "播放" : "暫停";
+    playBtn.setAttribute("aria-pressed", String(!video.paused));
+    soundBtn.textContent = video.muted ? "開聲音" : "關聲音";
+    soundBtn.setAttribute("aria-pressed", String(!video.muted));
+  };
+  const tryPlay = () => video.play().catch(() => {}).finally(label);
+
+  playBtn.addEventListener("click", () => {
+    if (ended) { ended = false; video.currentTime = 0; }
+    if (video.paused) { userPaused = false; tryPlay(); }
+    else { userPaused = true; video.pause(); }
+  });
+  soundBtn.addEventListener("click", () => {
+    video.muted = !video.muted;
+    if (!video.muted && video.paused && !ended) { userPaused = false; tryPlay(); }
+    label();
+  });
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  video.addEventListener("ended", () => { ended = true; label(); });
+
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible && !userPaused && !ended) tryPlay();
+    else if (!visible && !video.paused) video.pause();
+  }, { threshold: 0.5 }).observe(video);
+  label();
+}
