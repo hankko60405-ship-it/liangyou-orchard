@@ -316,7 +316,9 @@
   setupFilm();
 })();
 
-// 品牌影片：捲到畫面一半才靜音播放，捲走就暫停；播完停在最後一格，按「重播」再看一次。
+// 品牌影片：捲到畫面一半才播放，捲走就暫停；播完停在最後一格，按「重播」再看一次。
+// 先試著「有聲音」播放；瀏覽器不允許（使用者還沒點過頁面）時改成靜音播放，
+// 之後使用者在頁面上第一次點擊或按鍵，就自動打開聲音（除非他自己按過「關聲音」）。
 // 開啟「減少動態效果」時不自動播放，只顯示封面，按「播放」才開始。
 function setupFilm() {
   const video = document.querySelector("[data-film]");
@@ -324,7 +326,8 @@ function setupFilm() {
   const playBtn = document.querySelector("[data-film-play]");
   const soundBtn = document.querySelector("[data-film-sound]");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let userPaused = reduce, ended = false, visible = false;
+  let userPaused = reduce, userMuted = false, ended = false;
+  video.muted = false;
 
   const label = () => {
     playBtn.textContent = ended ? "重播" : video.paused ? "播放" : "暫停";
@@ -332,7 +335,19 @@ function setupFilm() {
     soundBtn.textContent = video.muted ? "開聲音" : "關聲音";
     soundBtn.setAttribute("aria-pressed", String(!video.muted));
   };
-  const tryPlay = () => video.play().catch(() => {}).finally(label);
+  const tryPlay = async () => {
+    if (!userMuted) video.muted = false;
+    try { await video.play(); }
+    catch { video.muted = true; try { await video.play(); } catch {} }
+    label();
+  };
+  // 第一次點擊頁面：如果影片是被迫靜音的，就打開聲音
+  const unlock = (e) => {
+    if (e.target.closest && e.target.closest("[data-film-sound]")) return;
+    if (!userMuted && video.muted && !video.paused) { video.muted = false; label(); }
+  };
+  addEventListener("pointerdown", unlock, { once: true, capture: true });
+  addEventListener("keydown", unlock, { once: true, capture: true });
 
   playBtn.addEventListener("click", () => {
     if (ended) { ended = false; video.currentTime = 0; }
@@ -341,15 +356,17 @@ function setupFilm() {
   });
   soundBtn.addEventListener("click", () => {
     video.muted = !video.muted;
+    userMuted = video.muted;
     if (!video.muted && video.paused && !ended) { userPaused = false; tryPlay(); }
     label();
   });
   video.addEventListener("play", label);
   video.addEventListener("pause", label);
+  video.addEventListener("volumechange", label);
   video.addEventListener("ended", () => { ended = true; label(); });
 
   new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
+    const visible = entries[0].isIntersecting;
     if (visible && !userPaused && !ended) tryPlay();
     else if (!visible && !video.paused) video.pause();
   }, { threshold: 0.5 }).observe(video);
