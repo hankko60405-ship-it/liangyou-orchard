@@ -170,6 +170,97 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   #liangyou-orchard .lyo-head[data-over-hero] { transform: translateY(-100%); visibility: hidden; }
 }
 
+/* 手機選單（桌機隱藏）：全螢幕米白，英文大字＋中文小字；按鈕只用文字，不加外框（全站規則） */
+#liangyou-orchard .lyo-menu-btn { display: none; }
+#liangyou-orchard .lyo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#liangyou-orchard .lyo-menu[hidden] { display: none; }
+#liangyou-orchard .lyo-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--edge) max(32px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+}
+#liangyou-orchard .lyo-menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  margin-bottom: clamp(48px, 12vh, 112px);
+}
+#liangyou-orchard .lyo-menu-btn {
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  color: var(--ink);
+  font: 300 .95rem/1 var(--latin);
+  letter-spacing: .12em;
+}
+#liangyou-orchard .lyo-menu-x { position: relative; width: 18px; height: 18px; }
+#liangyou-orchard .lyo-menu-x::before,
+#liangyou-orchard .lyo-menu-x::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+#liangyou-orchard .lyo-menu-x::after { transform: rotate(-45deg); }
+#liangyou-orchard .lyo-menu-list li + li { margin-top: clamp(14px, 3.2vh, 30px); }
+#liangyou-orchard .lyo-menu-list a {
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 44px;
+  color: var(--ink);
+  font: 300 clamp(2.1rem, 10.5vw, 3rem)/1.1 var(--latin);
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+#liangyou-orchard .lyo-menu-list small {
+  margin-left: .45em;
+  color: var(--muted);
+  font: 400 .82rem/1 var(--serif);
+  letter-spacing: .08em;
+}
+#liangyou-orchard .lyo-menu-sub { margin-top: clamp(40px, 8vh, 72px); }
+#liangyou-orchard .lyo-menu-sub li + li { margin-top: 6px; }
+#liangyou-orchard .lyo-menu-sub a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font: 300 1rem/1 var(--latin);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+#liangyou-orchard .lyo-menu-copy {
+  margin-top: clamp(32px, 6vh, 56px);
+  color: var(--muted);
+  font: 300 .95rem/1.4 var(--latin);
+  letter-spacing: .06em;
+}
+/* 打開時，每一行依序柔和上浮（減少動態效果時直接出現） */
+@media (prefers-reduced-motion: no-preference) {
+  #liangyou-orchard .lyo-menu[data-open] :is(.lyo-menu-list li, .lyo-menu-sub li, .lyo-menu-copy) {
+    animation: lyo-menu-in .6s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  #liangyou-orchard .lyo-menu[data-open] li:nth-child(2) { animation-delay: .04s; }
+  #liangyou-orchard .lyo-menu[data-open] li:nth-child(3) { animation-delay: .08s; }
+  #liangyou-orchard .lyo-menu[data-open] li:nth-child(4) { animation-delay: .12s; }
+  #liangyou-orchard .lyo-menu[data-open] li:nth-child(5) { animation-delay: .16s; }
+  #liangyou-orchard .lyo-menu[data-open] li:nth-child(6) { animation-delay: .2s; }
+  #liangyou-orchard .lyo-menu[data-open] .lyo-menu-sub li { animation-delay: .26s; }
+  #liangyou-orchard .lyo-menu[data-open] .lyo-menu-copy { animation-delay: .3s; }
+}
+@keyframes lyo-menu-in { from { opacity: 0; transform: translateY(14px); } }
+
 /* 影片：滿版，底色與網站同一個米白，影片邊緣會融進頁面 */
 #liangyou-orchard .lyo-film { padding: var(--gap) 0 0; }
 #liangyou-orchard .lyo-film-video {
@@ -520,7 +611,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
   letter-spacing: .08em;
 }
 #liangyou-orchard .lyo-end-addr-en { margin-top: 4px; font: 400 .88rem/1.4 var(--latin); }
-#liangyou-orchard .lyo-end-copy { margin-top: 14px; font: 400 .84rem/1.4 var(--latin); }
+#liangyou-orchard .lyo-end-copy { margin-top: 14px; font: 300 .84rem/1.4 var(--latin); letter-spacing: .06em; }
 @media (pointer: coarse) { #liangyou-orchard .lyo-end-links a { min-height: 44px; } }
 
 /* 視覺帶：超寬照片 */
@@ -594,7 +685,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 
 /* 手機 */
 @media (max-width: 640px) {
-  #liangyou-orchard .lyo-nav-list li:not(:has(a[href="#lyo-order"])) { display: none; }
+  #liangyou-orchard .lyo-head nav { display: none; }
+  #liangyou-orchard .lyo-menu-btn { display: inline-flex; }
   #liangyou-orchard .lyo-hero-photo { aspect-ratio: 4 / 5; }
   #liangyou-orchard .lyo-place-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   #liangyou-orchard .lyo-figures > div { padding-right: 8px; }

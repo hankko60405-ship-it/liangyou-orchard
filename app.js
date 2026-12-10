@@ -314,6 +314,7 @@
   restore();
   select(featured, true);
   setupFilm();
+  setupMenu();
 })();
 
 // 品牌影片：捲到畫面一半才播放，捲走就暫停；播完停在最後一格，按「重播」再看一次。
@@ -371,4 +372,39 @@ function setupFilm() {
     else if (!visible && !video.paused) video.pause();
   }, { threshold: 0.5 }).observe(video);
   label();
+}
+
+// 手機選單：開啟時鎖住背景捲動、焦點移到第一個連結；按 Esc、關閉或點連結就收起，焦點回到 MENU。
+function setupMenu() {
+  const menu = document.getElementById("lyo-menu");
+  const openBtn = document.querySelector("[data-menu-open]");
+  if (!menu || !openBtn) return;
+  const closeBtn = menu.querySelector("[data-menu-close]");
+  const open = () => {
+    menu.hidden = false;
+    menu.toggleAttribute("data-open", true);
+    openBtn.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
+    menu.querySelector(".lyo-menu-list a").focus({ preventScroll: true });
+  };
+  const close = (restoreFocus = true) => {
+    menu.hidden = true;
+    menu.removeAttribute("data-open");
+    openBtn.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+    if (restoreFocus) openBtn.focus({ preventScroll: true });
+  };
+  openBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", () => close());
+  menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => close(false)));
+  menu.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") return close();
+    if (e.key !== "Tab") return;
+    const items = [...menu.querySelectorAll("a, button")];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // 轉成桌機寬度時自動收起
+  matchMedia("(min-width: 641px)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
 }

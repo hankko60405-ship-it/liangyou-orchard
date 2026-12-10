@@ -6,13 +6,25 @@
   <meta name="robots" content="noindex">
   <title>良友鮮果農場｜把梨山，帶回家</title>
   <meta name="description" content="梨山良友鮮果農場，陳宏福自產自銷。甘露梨、雪梨、蜜蘋果、甜柿、李子、水蜜桃與高山高麗菜，一顆一顆套袋、冷藏快遞，用 LINE 直接向果農訂購。">
+  <!-- 分享預覽（LINE、Facebook、Messenger、iMessage 等）：圖片 1200×630 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="良友鮮果農場">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://hankko60405-ship-it.github.io/liangyou-orchard/">
+  <meta property="og:title" content="良友鮮果農場｜把梨山，帶回家">
+  <meta property="og:description" content="梨山良友鮮果農場，陳宏福自產自銷。甘露梨、雪梨、蜜蘋果、甜柿、李子、水蜜桃與高山高麗菜，一顆一顆套袋、冷藏快遞，用 LINE 直接向果農訂購。">
+  <meta property="og:image" content="https://hankko60405-ship-it.github.io/liangyou-orchard/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="雲霧下的梨山果園，中間是白色的良友鮮果農場字標">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- 中文用 Noto Serif TC 細字重，接近 logo 的細明體；英文用 Copperplate（styles.css 的 --latin） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=film-sound">
-  <script src="app.js?v=film-sound" defer></script>
-  <script src="motion.js?v=film-sound" defer></script>
+  <link rel="stylesheet" href="styles.css?v=menu">
+  <script src="app.js?v=menu" defer></script>
+  <script src="motion.js?v=menu" defer></script>
 </head>
 <body>
 <div id="liangyou-orchard" lang="zh-Hant">
@@ -29,7 +41,31 @@
         <li><a href="#lyo-access">怎麼來</a></li>
       </ul>
     </nav>
+    <button type="button" class="lyo-menu-btn" data-menu-open aria-expanded="false" aria-controls="lyo-menu">MENU</button>
   </header>
+
+  <!-- 手機選單：全螢幕，英文大字＋中文小字（參考 Kokuu Explorers） -->
+  <div class="lyo-menu" id="lyo-menu" role="dialog" aria-modal="true" aria-label="選單" hidden>
+    <div class="lyo-menu-top">
+      <a class="lyo-brand" href="#lyo-top" data-menu-link><img src="assets/logo-wide.png" width="1000" height="443" alt="良友鮮果農場"></a>
+      <button type="button" class="lyo-menu-btn" data-menu-close>MENU<span class="lyo-menu-x" aria-hidden="true"></span><span class="lyo-sr">關閉</span></button>
+    </div>
+    <nav aria-label="選單導覽">
+      <ul class="lyo-menu-list">
+        <li><a href="#lyo-place" data-menu-link>Lishan<small>（梨山）</small></a></li>
+        <li><a href="#lyo-work" data-menu-link>Orchard<small>（果園的一年）</small></a></li>
+        <li><a href="#lyo-grower" data-menu-link>Grower<small>（種果的人）</small></a></li>
+        <li><a href="#lyo-season" data-menu-link>Season<small>（主打蔬果）</small></a></li>
+        <li><a href="#lyo-order" data-menu-link>Order<small>（訂購）</small></a></li>
+        <li><a href="#lyo-access" data-menu-link>Access<small>（怎麼來）</small></a></li>
+      </ul>
+      <ul class="lyo-menu-sub">
+        <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span aria-hidden="true"> ↗</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%92%8C%E5%B9%B3%E5%8D%80%E6%A2%A8%E5%B1%B1%E9%87%8C%E4%B8%AD%E8%88%88%E8%B7%AF%E5%9B%9B%E6%AE%B5%E6%9D%BE%E6%9D%B1%E5%B7%B7" target="_blank" rel="noopener">Google Maps<span aria-hidden="true"> ↗</span></a></li>
+      </ul>
+    </nav>
+    <p class="lyo-menu-copy">© Liangyou-Orchard 2026.</p>
+  </div>
 
   <main>
     <!-- 1｜首屏：三欄（左：品牌與導覽／中：梨山照片／右：直排標題） -->
@@ -279,10 +315,9 @@
 
       <p class="lyo-end-note">部分照片為情境示意</p>
 
-      <!-- 地址為佔位，○ 的部分待農場提供後替換 -->
       <p class="lyo-end-addr-zh">台中市和平區梨山里中興路四段松東巷</p>
       <p class="lyo-end-addr-en">Songdong Ln., Sec. 4, Zhongxing Rd., Lishan Vil., Heping Dist., Taichung City 424, Taiwan</p>
-      <p class="lyo-end-copy">© 良友鮮果農場</p>
+      <p class="lyo-end-copy">© Liangyou-Orchard 2026.</p>
     </div>
   </footer>
 </div>
