@@ -17,7 +17,6 @@ const PD_INFO = {
         list = document.getElementById("pd-list"), flipBtn = document.getElementById("pd-flip");
   const $ = id => document.getElementById(id);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const maxW = Math.max(...FRUITS.map(f => f.w));
 
   FRUITS.forEach(f => {
     const li = document.createElement("li");
@@ -31,7 +30,9 @@ const PD_INFO = {
 
   function layout() {
     const w = stage.clientWidth, h = stage.clientHeight, top = 48;
-    scale = Math.min((h - top - 32) / 884, (w * 0.92) / maxW, 0.68);
+    // 吊牌繞著穿繩孔轉，孔不一定在正中間：取孔左右兩邊較寬的那一邊，轉到背面也不會超出畫面
+    const half = Math.max(cur.hx, cur.w - cur.hx);
+    scale = Math.min((h - top - 32) / 884, (w / 2 - 12) / half, 0.68);
     string.style.height = (top + cur.hy * scale) + "px";
     hang.style.top = top + "px";
     hang.style.transform = `translateX(${-cur.hx * scale}px) scale(${scale})`;
