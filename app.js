@@ -58,6 +58,13 @@
   const lineMessage = $("[data-line-message]");
   const linePlains = Array.from(root.querySelectorAll("[data-line-plain]"));
 
+  // 子分頁（story.html）沒有訂購區：只設定 LINE 連結和手機選單。
+  if (!choices) {
+    for (const link of linePlains) link.href = LINE_ID ? "https://line.me/R/ti/p/" + encodeURIComponent(LINE_ID) : "index.html#lyo-order";
+    setupMenu();
+    return;
+  }
+
   // 測試用：網址加上 ?month=7 可模擬七月。
   const monthParam = Number(new URLSearchParams(location.search).get("month"));
   const month = monthParam >= 1 && monthParam <= 12 ? monthParam : new Date().getMonth() + 1;

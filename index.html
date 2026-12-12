@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=menu">
-  <script src="app.js?v=menu" defer></script>
-  <script src="motion.js?v=menu" defer></script>
+  <link rel="stylesheet" href="styles.css?v=pages">
+  <script src="app.js?v=pages" defer></script>
+  <script src="motion.js?v=pages" defer></script>
 </head>
 <body>
 <div id="liangyou-orchard" lang="zh-Hant">
@@ -39,6 +39,7 @@
         <li><a href="#lyo-season">當季</a></li>
         <li><a href="#lyo-order">訂購</a></li>
         <li><a href="#lyo-access">怎麼來</a></li>
+        <li><a href="story.html">故事</a></li>
       </ul>
     </nav>
     <button type="button" class="lyo-menu-btn" data-menu-open aria-expanded="false" aria-controls="lyo-menu">MENU</button>
@@ -58,6 +59,7 @@
         <li><a href="#lyo-season" data-menu-link>Season<small>（主打蔬果）</small></a></li>
         <li><a href="#lyo-order" data-menu-link>Order<small>（訂購）</small></a></li>
         <li><a href="#lyo-access" data-menu-link>Access<small>（怎麼來）</small></a></li>
+        <li><a href="story.html" data-menu-link>Story<small>（品牌故事）</small></a></li>
       </ul>
       <ul class="lyo-menu-sub">
         <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span aria-hidden="true"> ↗</span></a></li>
@@ -81,7 +83,7 @@
             <li><a href="#lyo-grower">種果的人</a></li>
             <li><a href="#lyo-season">主打蔬果</a></li>
             <li><a href="#lyo-order">訂購</a></li>
-            <li><a href="#lyo-access">怎麼來</a></li>
+            <li><a href="#lyo-access">怎麼來</a></li><li><a href="story.html">品牌故事</a></li>
           </ul>
         </nav>
       </div>
@@ -173,6 +175,28 @@
       </div>
     </section>
 
+    <!-- 插畫特輯（草稿）：蠟筆水果插畫，原檔在 ../插畫特輯/ -->
+    <section class="lyo-sketch" id="lyo-sketch" aria-labelledby="lyo-sketch-title">
+      <div class="lyo-sketch-head">
+        <p class="lyo-kicker">插畫特輯　草稿</p>
+        <h2 id="lyo-sketch-title" class="lyo-sketch-title">果子們，<br>先紀錄下來。</h2>
+        <p class="lyo-sketch-note">梨山的果子，良友一筆一劃紀錄下來，穿梭在果園間。（草稿ing）</p>
+        <img class="lyo-sketch-star" src="assets/sketch/star.webp" width="585" height="640" loading="lazy" decoding="async" alt="">
+      </div>
+      <figure class="lyo-sketch-scene">
+        <img class="lyo-sketch-bug" src="assets/sketch/caterpillar.webp" width="640" height="356" loading="lazy" decoding="async" alt="">
+        <img src="assets/sketch/sketch-scene.jpg" width="2000" height="1390" loading="lazy" decoding="async" alt="蠟筆插畫：戴尖帽的小人站在水蜜桃、甜柿、蜜蘋果、李子、高麗菜之間，上方有毛毛蟲和星星">
+      </figure>
+      <ul class="lyo-sketch-row" aria-label="蠟筆水果">
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/peach.webp" width="521" height="640" loading="lazy" decoding="async" alt="蠟筆畫的水蜜桃"><span>水蜜桃</span></li>
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/persimmon.webp" width="640" height="568" loading="lazy" decoding="async" alt="蠟筆畫的甜柿"><span>甜柿</span></li>
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/apple.webp" width="596" height="640" loading="lazy" decoding="async" alt="蠟筆畫的蜜蘋果"><span>蜜蘋果</span></li>
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/pear.webp" width="640" height="635" loading="lazy" decoding="async" alt="蠟筆畫的梨"><span>梨</span></li>
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/plum.webp" width="591" height="640" loading="lazy" decoding="async" alt="蠟筆畫的李子"><span>李子</span></li>
+        <li class="lyo-sketch-fruit"><img src="assets/sketch/cabbage.webp" width="640" height="629" loading="lazy" decoding="async" alt="蠟筆畫的高麗菜"><span>高麗菜</span></li>
+      </ul>
+    </section>
+
     <!-- 5｜當季果物：app.js 依月份決定主角 -->
     <section class="lyo-season" id="lyo-season" aria-labelledby="lyo-product-name">
       <div class="lyo-product-visual" data-product-visual></div>
@@ -207,7 +231,7 @@
     </section>
 
     <!-- 6｜收到時的樣子（保存方式為草稿） -->
-    <section class="lyo-arrive" aria-labelledby="lyo-arrive-title">
+    <section class="lyo-arrive" id="lyo-arrive" aria-labelledby="lyo-arrive-title">
       <div class="lyo-frame lyo-arrive-img"><img width="1450" height="816" src="assets/table-scene.jpg" alt="牛皮紙果盒放上家裡的餐桌" loading="lazy" decoding="async"></div>
       <div class="lyo-arrive-copy">
         <p class="lyo-kicker">05　收到時</p>
@@ -292,32 +316,69 @@
     </section>
   </main>
 
-  <!-- 結尾：參考 Shinpaku 的中軸線頁尾 -->
+  <!-- 頁尾：原本的中軸設計；內容分組與中英對照參考 OverWork Ultd. -->
   <footer class="lyo-end" aria-label="頁尾">
-    <a class="lyo-mark" href="#lyo-top" aria-label="良友鮮果農場，回到頁首">
+    <a class="lyo-mark" href="#lyo-top" aria-label="良友鮮果農場，回到首頁">
       <img src="assets/logo-wide.png" width="1000" height="443" alt="" loading="lazy" decoding="async">
     </a>
 
     <div class="lyo-end-grid">
-      <p class="lyo-end-brand">Liangyou-Orchard</p>
-      <ul class="lyo-end-links">
-        <li><a href="#lyo-place">梨山</a></li>
-        <li><a href="#lyo-work">果園的一年</a></li>
-        <li><a href="#lyo-grower">種果的人</a></li>
-        <li><a href="#lyo-season">主打蔬果</a></li>
-        <li><a href="#lyo-order">訂購</a></li>
-        <li><a href="#lyo-access">怎麼來</a></li>
-      </ul>
+      <section class="lyo-end-group" aria-labelledby="lyo-end-fruit">
+        <h2 class="lyo-end-label" id="lyo-end-fruit">果物</h2>
+        <ul class="lyo-end-links">
+          <li><a href="#lyo-season">主打蔬果<span> / Season</span></a></li>
+          <li><a href="#lyo-place">產季表<span> / Calendar</span></a></li>
+          <li><a href="#lyo-order">訂購<span> / Order</span></a></li>
+        </ul>
+      </section>
 
-      <ul class="lyo-end-links lyo-end-social">
-        <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span aria-hidden="true"> ↗</span></a></li>
-      </ul>
+      <section class="lyo-end-group" aria-labelledby="lyo-end-about">
+        <h2 class="lyo-end-label" id="lyo-end-about">認識良友</h2>
+        <ul class="lyo-end-links">
+          <li><a href="#lyo-place">梨山<span> / Lishan</span></a></li>
+          <li><a href="#lyo-work">果園的一年<span> / Orchard</span></a></li>
+          <li><a href="#lyo-grower">種果的人<span> / Grower</span></a></li>
+          <li><a href="story.html">品牌故事<span> / Our Story</span></a></li>
+          <li><a href="#lyo-access">怎麼來<span> / Access</span></a></li>
+        </ul>
+      </section>
 
-      <p class="lyo-end-note">部分照片為情境示意</p>
+      <section class="lyo-end-group" aria-labelledby="lyo-end-guide">
+        <h2 class="lyo-end-label" id="lyo-end-guide">購物說明</h2>
+        <ul class="lyo-end-links">
+          <li><a href="guide.html#faq">常見問題<span> / FAQ</span></a></li>
+          <li><a href="guide.html#order">訂購方式<span> / How to Order</span></a></li>
+          <li><a href="guide.html#shipping">運送與付款<span> / Shipping &amp; Payment</span></a></li>
+          <li><a href="guide.html#returns">退換貨說明<span> / Returns &amp; Refunds</span></a></li>
+          <li><a href="guide.html#corporate">企業訂購<span> / Corporate Orders</span></a></li>
+          <li><a href="guide.html#privacy">隱私權政策<span> / Privacy Policy</span></a></li>
+          <li><a href="guide.html#terms">服務條款<span> / Terms of Service</span></a></li>
+        </ul>
+      </section>
 
-      <p class="lyo-end-addr-zh">台中市和平區梨山里中興路四段松東巷</p>
-      <p class="lyo-end-addr-en">Songdong Ln., Sec. 4, Zhongxing Rd., Lishan Vil., Heping Dist., Taichung City 424, Taiwan</p>
+      <section class="lyo-end-group" aria-labelledby="lyo-end-contact">
+        <h2 class="lyo-end-label" id="lyo-end-contact">聯絡良友</h2>
+        <ul class="lyo-end-links">
+          <li><a data-line-plain href="#" target="_blank" rel="noopener">LINE<span> / @606scepg ↗</span></a></li>
+          <li><a href="mailto:liangyouorchard@gmail.com">liangyouorchard@gmail.com</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%92%8C%E5%B9%B3%E5%8D%80%E6%A2%A8%E5%B1%B1%E9%87%8C%E4%B8%AD%E8%88%88%E8%B7%AF%E5%9B%9B%E6%AE%B5%E6%9D%BE%E6%9D%B1%E5%B7%B7" target="_blank" rel="noopener">Google 地圖<span> / Map ↗</span></a></li>
+        </ul>
+      </section>
+
+      <section class="lyo-end-group" aria-labelledby="lyo-end-farm">
+        <h2 class="lyo-end-label" id="lyo-end-farm">農場資訊</h2>
+        <ul class="lyo-end-info">
+          <li>良友鮮果農場<span> / Liangyou-Orchard</span></li>
+          <li>台中市和平區梨山里中興路四段松東巷</li>
+          <li class="lyo-end-en">Songdong Ln., Sec. 4, Zhongxing Rd., Lishan Vil., Heping Dist., Taichung City 424, Taiwan</li>
+          <li>統一編號<span> / Tax ID</span>　<span class="lyo-todo">待提供</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="lyo-end-bottom">
       <p class="lyo-end-copy">© Liangyou-Orchard 2026.</p>
+      <p class="lyo-end-note">部分照片為情境示意</p>
     </div>
   </footer>
 </div>
